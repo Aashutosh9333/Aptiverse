@@ -1,0 +1,4 @@
+"use client";import {input,Field} from "../../components/career-ui";
+import {useResumeStore} from "../../store/resume-editor.store";
+export function PersonalInformation(){const{resume,update}=useResumeStore();
+ return <div className="space-y-3"><h4 className="font-semibold text-ink">Personal Information</h4><Field label="Name"><input className={input} value={resume.name} onChange={e=>update({name:e.target.value})}/></Field><Field label="Title"><input className={input} value={resume.title} onChange={e=>update({title:e.target.value})}/></Field><Field label="Email"><input className={input} value={resume.email} onChange={e=>update({email:e.target.value})}/></Field><Field label="Location"><input className={input} value={resume.location} onChange={e=>update({location:e.target.value})}/></Field></div>}

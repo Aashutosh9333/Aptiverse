@@ -1,0 +1,40 @@
+{
+  "name": "@aptiverse/web",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aptiverse/api-contracts": "workspace:*",
+    "@aptiverse/config": "workspace:*",
+    "@aptiverse/types": "workspace:*",
+    "@aptiverse/ui": "workspace:*",
+    "@aptiverse/validation": "workspace:*",
+    "@monaco-editor/react": "^4.7.0",
+    "@radix-ui/react-dialog": "^1.1.0",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@tanstack/react-query": "^5.0.0",
+    "@tiptap/extension-placeholder": "^3.35.3",
+    "@tiptap/react": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "lucide-react": "^0.468.0",
+    "next": "^15.5.0",
+    "pdfjs-dist": "4.10.38",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.0.0",
+    "socket.io-client": "^4.8.4",
+    "tailwindcss": "^4.1.0",
+    "zod": "^3.25.0",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0"
+  }
+}

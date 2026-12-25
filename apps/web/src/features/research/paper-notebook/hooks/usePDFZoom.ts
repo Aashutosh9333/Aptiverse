@@ -1,0 +1,1 @@
+import {usePdfStore} from "../store/pdf-viewer.store";import {clamp} from "../utils/notebook.utils";export function usePDFZoom(){const{zoom,fit,set}=usePdfStore();return{zoom,fit,setZoom:(z:number)=>set({zoom:clamp(z,50,200),fit:"custom"}),setFit:(f:"width"|"page")=>set({fit:f,zoom:f==="width"?110:85})}}

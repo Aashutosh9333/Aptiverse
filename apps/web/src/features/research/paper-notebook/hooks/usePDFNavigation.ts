@@ -1,0 +1,1 @@
+import {usePdfStore} from "../store/pdf-viewer.store";import {paper} from "../data/notebook.mock";import {clamp} from "../utils/notebook.utils";export function usePDFNavigation(){const{page,set}=usePdfStore();const go=(p:number)=>set({page:clamp(p,1,paper.totalPages)});return{page,go,next:()=>go(page+1),prev:()=>go(page-1)}}

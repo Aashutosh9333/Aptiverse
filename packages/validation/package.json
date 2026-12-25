@@ -1,0 +1,29 @@
+{
+  "name": "@aptiverse/validation",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Shared Zod schemas mirroring the implemented phase2 API contracts.",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aptiverse/config": "workspace:*"
+  },
+  "peerDependencies": {
+    "zod": "^3.25.0 || ^4.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "zod": "^3.25.0"
+  }
+}

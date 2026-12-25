@@ -1,0 +1,22 @@
+{
+  "name": "@aptiverse/ui",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Minimal framework-free class-name utilities shared by APTIVERSE frontends.",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

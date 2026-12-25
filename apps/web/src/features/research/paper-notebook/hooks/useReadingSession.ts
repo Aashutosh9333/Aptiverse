@@ -1,0 +1,1 @@
+import {usePdfStore} from "../store/pdf-viewer.store";import {calculateReadingProgress} from "../utils/calculateReadingProgress";import {paper} from "../data/notebook.mock";export function useReadingSession(){const page=usePdfStore(s=>s.page);return{page,progress:Math.max(65,calculateReadingProgress(page,paper.totalPages)),resumePage:4}}

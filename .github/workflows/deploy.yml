@@ -1,0 +1,75 @@
+# B18 phase 20/21 — manual deploy gate. NOTHING deploys automatically.
+#
+# This workflow is a template with honest gates, not a working pipeline:
+# no hosting account, registry or secrets are provisioned yet. It fails
+# fast unless the operator has (a) set repo variable DEPLOY_ENABLED=true,
+# (b) configured the GitHub Environment (staging/production) with required
+# reviewers = manual approval, and (c) provided environment secrets.
+# The actual release steps per target (Vercel/Render/Neon or Docker host)
+# are documented in docs/backend/B18/phase-22-hosting-zero-cost-vs-production.md
+# and must be filled in when a target is chosen — do not fake a deploy.
+name: Deploy (manual, approval-gated)
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment
+        type: choice
+        options: [staging, production]
+        required: true
+      confirm:
+        description: Type DEPLOY to confirm
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to ${{ inputs.environment }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Environment protection rules (required reviewers) = approval gate.
+    environment: ${{ inputs.environment }}
+    steps:
+      - name: Gate checks (fail fast, deploy nothing by default)
+        env:
+          DEPLOY_ENABLED: ${{ vars.DEPLOY_ENABLED }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          if [ "$CONFIRM" != "DEPLOY" ]; then
+            echo "::error::Confirmation text must be DEPLOY."; exit 1
+          fi
+          if [ "$DEPLOY_ENABLED" != "true" ]; then
+            echo "::error::DEPLOY_ENABLED repo variable is not true. No hosting target is provisioned yet (phase-22). Refusing to pretend-deploy."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - name: Verify (typecheck + unit) before any release step
+        run: |
+          pnpm db:generate
+          pnpm typecheck
+          pnpm test
+      # Release steps intentionally absent until a target is provisioned.
+      # When chosen, add in order: backup snapshot -> prisma migrate deploy
+      # (expand-only) -> deploy API -> deploy worker -> deploy web ->
+      # smoke /api/v1/health/ready -> record APP_RELEASE. Rollback =
+      # redeploy previous release; DB rollback only via restore drill
+      # (phase-19/21). Migrations must stay backward-compatible one release.
+      - name: Release step not provisioned
+        run: |
+          echo "::error::No release target configured. See docs/backend/B18/phase-22-hosting-zero-cost-vs-production.md and launch-checklist.md."
+          exit 1

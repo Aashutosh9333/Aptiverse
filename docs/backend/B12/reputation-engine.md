@@ -1,0 +1,3 @@
+# Reputation Engine
+
+Exact user-confirmed rules: upvote received +2, downvote -1, accepted by another +10, upvote removed -2, downvote removed +1, accepted removed -10, create discussion 0, submit answer 0, self-voting not allowed. Example 25 upvotes/3 downvotes/5 accepted = 97 (unit tested). Append-only ledger, unique sourceKey, idempotent, flips apply exact delta. Four indicators separate: Learning progress=B01, Verified skill evidence=B03, Professional portfolio=B04, Community reputation=B12 — never merged; reputation never affects verified indicators or admin privileges. See reputation.md.

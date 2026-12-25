@@ -1,0 +1,1 @@
+import {useNotebookStore} from "../store/notebook-ui.store";export function useBookmarks(){const b=useNotebookStore(s=>s.bookmarks);const set=useNotebookStore(s=>s.set);return{bookmarks:b,add:(x:typeof b[number])=>set({bookmarks:[...b,x]}),remove:(id:string)=>set({bookmarks:b.filter(v=>v.id!==id)})}}

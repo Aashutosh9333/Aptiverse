@@ -1,0 +1,116 @@
+@import "tailwindcss";
+:root {
+  --canvas: #FAFAFC;
+  --surface: #FFFFFF;
+  --surface-subtle: #F1F3F8;
+  --ink: #171923;
+  --muted: #697386;
+  --primary: #5665F5;
+  --primary-filled: #4A58E8;
+  --primary-strong: #3F4BD8;
+  --accent-purple: #9166EE;
+  --accent-cyan: #22B8CF;
+  --pill: #EEF0FF;
+  --border: #E7E9F0;
+  --code-surface: #171923;
+  --success: #20A779;
+  --success-soft: #ECFDF5;
+  --success-strong: #005138;
+  --warning: #F59E0B;
+  --warning-soft: #FFFBEB;
+  --warning-strong: #653E00;
+  --error: #EF4444;
+  --error-soft: #FEF2F2;
+  --error-strong: #930013;
+  --error-filled: #DC2626;
+  --syntax-keyword: #B99AFF;
+  --syntax-string: #7EE2B8;
+  --syntax-number: #22B8CF;
+  --syntax-comment: #8B93A7;
+  --syntax-title: #A8B2FF;
+  --syntax-attr: #FCD34D;
+  --syntax-tag: #FCA5A5;
+}
+[data-theme="dark"] {
+  --canvas: #10121A;
+  --surface: #171923;
+  --surface-subtle: #1E212E;
+  --ink: #F1F3F8;
+  --muted: #949AA8;
+  --primary: #7985FF;
+  --primary-filled: #5464F5;
+  --primary-strong: #A8B2FF;
+  --accent-purple: #B99AFF;
+  --accent-cyan: #22B8CF;
+  --pill: #1E2EC5;
+  --border: #2E303B;
+  --code-surface: #0B0D13;
+  --success: #20A779;
+  --success-soft: #052E22;
+  --success-strong: #6EE7B7;
+  --warning: #F59E0B;
+  --warning-soft: #33240A;
+  --warning-strong: #FCD34D;
+  --error: #EF4444;
+  --error-soft: #3B0D0D;
+  --error-strong: #FCA5A5;
+  --error-filled: #DC2626;
+  --syntax-keyword: #CDB4FF;
+  --syntax-string: #8FF0C8;
+  --syntax-number: #67E8F9;
+  --syntax-comment: #7D8598;
+  --syntax-title: #BCC6FF;
+  --syntax-attr: #FDE68A;
+  --syntax-tag: #FECACA;
+}
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-filled: var(--primary-filled);
+  --color-primary-strong: var(--primary-strong);
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-pill: var(--pill);
+  --color-border: var(--border);
+  --color-code-surface: var(--code-surface);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-strong: var(--success-strong);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-strong: var(--warning-strong);
+  --color-error: var(--error);
+  --color-error-soft: var(--error-soft);
+  --color-error-strong: var(--error-strong);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+html, body { overflow-x: clip; }
+body { background: var(--canvas); color: var(--ink); font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif; }
+::selection { background: var(--pill); }
+
+/* B13 PDF.js text layer (minimal subset of pdf_viewer.css, Apache-2.0).
+   Canvas colors are never filtered/altered; dark reading mode only
+   changes the surrounding chrome. */
+.pdf-text-layer { position: absolute; inset: 0; overflow: hidden; line-height: 1; text-align: initial; forced-color-adjust: none; transform-origin: 0 0; z-index: 2; }
+.pdf-text-layer :is(span, br) { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%; }
+.pdf-text-layer ::selection { background: rgba(86, 101, 245, 0.35); }
+.pdf-text-layer .endOfContent { display: block; position: absolute; inset: 100% 0 0; z-index: -1; cursor: default; user-select: none; }
+
+/* B18 phase 15 (accessibility): visible keyboard focus everywhere, even
+   where a component sets outline-none; honoured reduced-motion. Tokens
+   and colours are unchanged. */
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

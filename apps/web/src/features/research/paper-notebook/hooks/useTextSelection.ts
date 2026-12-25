@@ -1,0 +1,1 @@
+import {useSelectionStore} from "../store/annotation-selection.store";export function useTextSelection(){const s=useSelectionStore();const capture=()=>{const t=window.getSelection()?.toString().trim()??"";if(t.length>3)s.set({selectedText:t})};return{...s,capture}}

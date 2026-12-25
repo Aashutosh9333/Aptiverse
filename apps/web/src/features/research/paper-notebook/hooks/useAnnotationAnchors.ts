@@ -1,0 +1,1 @@
+import {resolveTextAnchor} from "../utils/resolveTextAnchor";import {pages} from "../data/notebook.mock";export function useAnnotationAnchors(){return{resolve:(quote:string,page:number)=>resolveTextAnchor(quote,pages.find(p=>p.page===page)?.paragraphs.join(" ")??"")}}

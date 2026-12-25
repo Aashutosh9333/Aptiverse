@@ -1,0 +1,4 @@
+export type InstitutionRoleId = "owner" | "administrator" | "department-head" | "instructor" | "teaching-assistant" | "academic-coordinator" | "placement-coordinator" | "research-coordinator" | "engineering-reviewer" | "student" | "auditor";
+export interface InstitutionRole { id: InstitutionRoleId; name: string; responsibility: string; scope: string; }
+export type PermissionId = "overview.view" | "students.manage" | "instructors.manage" | "departments.manage" | "cohorts.manage" | "curriculum.assign" | "projects.assign" | "assessments.manage" | "reviews.evaluate" | "research.assign" | "career.manage" | "placements.view" | "analytics.view" | "reports.export" | "members.manage" | "settings.manage" | "announcements.publish" | "calendar.manage" | "audit.view";
+export type PermissionMatrix = Record<InstitutionRoleId, PermissionId[]>;

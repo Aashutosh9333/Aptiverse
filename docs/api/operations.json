@@ -1,0 +1,490 @@
+{
+  "DELETE /api/v1/claims/:id": [
+    "P09"
+  ],
+  "DELETE /api/v1/evidence/:id/grants/:grant": [
+    "P12",
+    "P22"
+  ],
+  "DELETE /api/v1/me": [
+    "P27"
+  ],
+  "DELETE /api/v1/me/ai/history": [
+    "P27"
+  ],
+  "DELETE /api/v1/me/bookmarks/:id": [
+    "P07"
+  ],
+  "DELETE /api/v1/me/settings/blocked/:userId": [
+    "P27"
+  ],
+  "DELETE /api/v1/me/settings/connected-accounts/:provider": [
+    "P27"
+  ],
+  "DELETE /api/v1/me/settings/data/exports/:id": [
+    "P27"
+  ],
+  "DELETE /api/v1/me/settings/security/sessions/:id": [
+    "P27"
+  ],
+  "GET /api/auth/callback/github": [
+    "Sign-in dialog"
+  ],
+  "GET /api/auth/callback/google": [
+    "Sign-in dialog"
+  ],
+  "GET /api/auth/get-session": [
+    "Account and sessions"
+  ],
+  "GET /api/v1/admin/audit": [
+    "P30"
+  ],
+  "GET /api/v1/admin/jobs": [
+    "P30"
+  ],
+  "GET /api/v1/admin/overview": [
+    "P30"
+  ],
+  "GET /api/v1/admin/reports": [
+    "P30"
+  ],
+  "GET /api/v1/admin/reports/:id": [
+    "P31"
+  ],
+  "GET /api/v1/admin/verifications": [
+    "P30"
+  ],
+  "GET /api/v1/applications/:id": [
+    "P25"
+  ],
+  "GET /api/v1/cohorts/:id": [
+    "P38"
+  ],
+  "GET /api/v1/cohorts/:id/progress": [
+    "P38"
+  ],
+  "GET /api/v1/evidence/:id": [
+    "P12",
+    "P25"
+  ],
+  "GET /api/v1/home": [
+    "P02"
+  ],
+  "GET /api/v1/jobs": [
+    "P20"
+  ],
+  "GET /api/v1/jobs/:id": [
+    "P21",
+    "P24"
+  ],
+  "GET /api/v1/jobs/:id/applicants": [
+    "P24"
+  ],
+  "GET /api/v1/manage/paths": [
+    "P28"
+  ],
+  "GET /api/v1/manage/topics/:id": [
+    "P29"
+  ],
+  "GET /api/v1/me": [
+    "P02",
+    "P18",
+    "P27"
+  ],
+  "GET /api/v1/me/applications": [
+    "P22"
+  ],
+  "GET /api/v1/me/attempts": [
+    "P14"
+  ],
+  "GET /api/v1/me/bookmarks": [
+    "P14"
+  ],
+  "GET /api/v1/me/evidence": [
+    "P14",
+    "P18",
+    "P21",
+    "P39"
+  ],
+  "GET /api/v1/me/organizations": [
+    "P23"
+  ],
+  "GET /api/v1/me/progress": [
+    "P04",
+    "P14"
+  ],
+  "GET /api/v1/me/resume": [
+    "P39"
+  ],
+  "GET /api/v1/me/reviews": [
+    "P17"
+  ],
+  "GET /api/v1/me/settings": [
+    "P27"
+  ],
+  "GET /api/v1/me/settings/blocked": [
+    "P27"
+  ],
+  "GET /api/v1/me/settings/connected-accounts": [
+    "P27"
+  ],
+  "GET /api/v1/me/settings/data/exports": [
+    "P27"
+  ],
+  "GET /api/v1/me/settings/data/exports/:id/download": [
+    "P27"
+  ],
+  "GET /api/v1/me/settings/organizations": [
+    "P27"
+  ],
+  "GET /api/v1/me/settings/security/events": [
+    "P27"
+  ],
+  "GET /api/v1/me/settings/security/sessions": [
+    "P27"
+  ],
+  "GET /api/v1/notifications": [
+    "P26"
+  ],
+  "GET /api/v1/organizations/:id/cohorts": [
+    "P37"
+  ],
+  "GET /api/v1/organizations/:id/jobs": [
+    "P23"
+  ],
+  "GET /api/v1/p/:handle": [
+    "P19"
+  ],
+  "GET /api/v1/pages/:id": [
+    "P06"
+  ],
+  "GET /api/v1/pages/:id/versions": [
+    "P06"
+  ],
+  "GET /api/v1/papers/:id": [
+    "P36"
+  ],
+  "GET /api/v1/paths": [
+    "P01",
+    "P03"
+  ],
+  "GET /api/v1/paths/:slug": [
+    "P04"
+  ],
+  "GET /api/v1/practice/:id": [
+    "P40"
+  ],
+  "GET /api/v1/projects": [
+    "P01",
+    "P15"
+  ],
+  "GET /api/v1/projects/:id": [
+    "P16"
+  ],
+  "GET /api/v1/projects/:id/tasks": [
+    "P08",
+    "P16"
+  ],
+  "GET /api/v1/resources": [
+    "P07"
+  ],
+  "GET /api/v1/resources/:id": [
+    "P07"
+  ],
+  "GET /api/v1/revisions/:id": [
+    "P11"
+  ],
+  "GET /api/v1/search": [
+    "P13"
+  ],
+  "GET /api/v1/submissions/:id": [
+    "P10"
+  ],
+  "GET /api/v1/tasks": [
+    "P08"
+  ],
+  "GET /api/v1/tasks/:id": [
+    "P09"
+  ],
+  "GET /api/v1/threads": [
+    "P33"
+  ],
+  "GET /api/v1/threads/:id": [
+    "P34"
+  ],
+  "GET /api/v1/topics/:id": [
+    "P05"
+  ],
+  "GET /api/v1/workspaces/:id/pages": [
+    "P06"
+  ],
+  "GET /api/v1/workspaces/:id/papers": [
+    "P35"
+  ],
+  "PATCH /api/v1/applications/:id": [
+    "P22",
+    "P25"
+  ],
+  "PATCH /api/v1/evidence/:id/visibility": [
+    "P12",
+    "P18"
+  ],
+  "PATCH /api/v1/invitations/:id": [
+    "P22",
+    "P26"
+  ],
+  "PATCH /api/v1/jobs/:id": [
+    "P24"
+  ],
+  "PATCH /api/v1/manage/paths/:id": [
+    "P28"
+  ],
+  "PATCH /api/v1/manage/resources/:id": [
+    "P28"
+  ],
+  "PATCH /api/v1/manage/topics/:id": [
+    "P29"
+  ],
+  "PATCH /api/v1/me/goals": [
+    "P02",
+    "P27"
+  ],
+  "PATCH /api/v1/me/preferences": [
+    "P27",
+    "Appearance"
+  ],
+  "PATCH /api/v1/me/profile": [
+    "P18"
+  ],
+  "PATCH /api/v1/me/settings/:category": [
+    "P27"
+  ],
+  "PATCH /api/v1/notifications/:id": [
+    "P26"
+  ],
+  "PATCH /api/v1/pages/:id": [
+    "P06"
+  ],
+  "PATCH /api/v1/papers/:id": [
+    "P36"
+  ],
+  "PATCH /api/v1/tasks/:id": [
+    "P16"
+  ],
+  "PATCH /api/v1/threads/:id": [
+    "P34"
+  ],
+  "POST /api/auth/email-otp/send-verification-otp": [
+    "Sign-in dialog"
+  ],
+  "POST /api/auth/sign-in/anonymous": [
+    "Sign-in dialog"
+  ],
+  "POST /api/auth/sign-in/email-otp": [
+    "Sign-in dialog"
+  ],
+  "POST /api/auth/sign-in/social": [
+    "Sign-in dialog"
+  ],
+  "POST /api/auth/sign-out": [
+    "Account and sessions"
+  ],
+  "POST /api/v1/admin/account-deletions/process": [
+    "P27"
+  ],
+  "POST /api/v1/admin/jobs/:id/decision": [
+    "P30"
+  ],
+  "POST /api/v1/admin/reports/:id/decision": [
+    "P31"
+  ],
+  "POST /api/v1/admin/verifications/:id/decision": [
+    "P30"
+  ],
+  "POST /api/v1/ai/answers": [
+    "P05"
+  ],
+  "POST /api/v1/ai/answers/:id/feedback": [
+    "P05"
+  ],
+  "POST /api/v1/applications/:id/invitations": [
+    "P25"
+  ],
+  "POST /api/v1/claims/:id/submissions": [
+    "P09"
+  ],
+  "POST /api/v1/cohorts/:id/assignments": [
+    "P38"
+  ],
+  "POST /api/v1/evidence/:id/grants": [
+    "P12",
+    "P21"
+  ],
+  "POST /api/v1/exercises/:id/attempts": [
+    "P05"
+  ],
+  "POST /api/v1/files/upload-intents": [
+    "P36"
+  ],
+  "POST /api/v1/integrations/github/webhook": [
+    "GitHub delivery"
+  ],
+  "POST /api/v1/internal/outbox-tick": [
+    "Scheduled outbox"
+  ],
+  "POST /api/v1/jobs/:id/applications": [
+    "P21"
+  ],
+  "POST /api/v1/manage/paths": [
+    "P28"
+  ],
+  "POST /api/v1/manage/resources": [
+    "P28"
+  ],
+  "POST /api/v1/manage/topics": [
+    "P28"
+  ],
+  "POST /api/v1/manage/topics/:id/publish": [
+    "P29"
+  ],
+  "POST /api/v1/me/export": [
+    "P27"
+  ],
+  "POST /api/v1/me/settings/blocked": [
+    "P27"
+  ],
+  "POST /api/v1/me/settings/data/exports": [
+    "P27"
+  ],
+  "POST /api/v1/me/settings/lifecycle/deactivate": [
+    "P27"
+  ],
+  "POST /api/v1/me/settings/lifecycle/deletion": [
+    "P27"
+  ],
+  "POST /api/v1/me/settings/lifecycle/deletion/cancel": [
+    "P27"
+  ],
+  "POST /api/v1/me/settings/lifecycle/reactivate": [
+    "P27"
+  ],
+  "POST /api/v1/me/settings/organizations/:id/leave": [
+    "P27"
+  ],
+  "POST /api/v1/me/settings/security/email/change": [
+    "P27"
+  ],
+  "POST /api/v1/me/settings/security/email/resend-verification": [
+    "P27"
+  ],
+  "POST /api/v1/me/settings/security/password/change": [
+    "P27"
+  ],
+  "POST /api/v1/me/settings/security/password/set": [
+    "P27"
+  ],
+  "POST /api/v1/me/settings/security/sessions/revoke-others": [
+    "P27"
+  ],
+  "POST /api/v1/me/settings/security/two-factor/backup-codes": [
+    "P27"
+  ],
+  "POST /api/v1/me/settings/security/two-factor/disable": [
+    "P27"
+  ],
+  "POST /api/v1/me/settings/security/two-factor/enable": [
+    "P27"
+  ],
+  "POST /api/v1/me/settings/security/two-factor/verify": [
+    "P27"
+  ],
+  "POST /api/v1/notifications/read-all": [
+    "P27"
+  ],
+  "POST /api/v1/organizations": [
+    "P23"
+  ],
+  "POST /api/v1/organizations/:id/cohorts": [
+    "P37"
+  ],
+  "POST /api/v1/organizations/:id/invites": [
+    "P37"
+  ],
+  "POST /api/v1/organizations/:id/jobs": [
+    "P23"
+  ],
+  "POST /api/v1/organizations/:id/verification": [
+    "P23"
+  ],
+  "POST /api/v1/pages/:id/restore": [
+    "P06"
+  ],
+  "POST /api/v1/papers/:id/annotations": [
+    "P36"
+  ],
+  "POST /api/v1/paths/:slug/enrollments": [
+    "P04"
+  ],
+  "POST /api/v1/practice": [
+    "P39"
+  ],
+  "POST /api/v1/practice/:id/answers": [
+    "P40"
+  ],
+  "POST /api/v1/projects/:id/repositories": [
+    "P16"
+  ],
+  "POST /api/v1/projects/:id/tasks": [
+    "P16"
+  ],
+  "POST /api/v1/reports": [
+    "P34",
+    "Report a problem"
+  ],
+  "POST /api/v1/revisions/:id/escalations": [
+    "P17"
+  ],
+  "POST /api/v1/revisions/:id/reviews": [
+    "P11"
+  ],
+  "POST /api/v1/settings/password/reset-request": [
+    "P27"
+  ],
+  "POST /api/v1/submissions/:id/revisions": [
+    "P10"
+  ],
+  "POST /api/v1/tasks/:id/claims": [
+    "P09"
+  ],
+  "POST /api/v1/tasks/:id/threads": [
+    "P33"
+  ],
+  "POST /api/v1/threads/:id/replies": [
+    "P34"
+  ],
+  "POST /api/v1/topics/:id/threads": [
+    "P33"
+  ],
+  "POST /api/v1/workspaces": [
+    "P06"
+  ],
+  "POST /api/v1/workspaces/:id/invites": [
+    "P06"
+  ],
+  "POST /api/v1/workspaces/:id/pages": [
+    "P05",
+    "P06"
+  ],
+  "POST /api/v1/workspaces/:id/papers": [
+    "P35"
+  ],
+  "PUT /api/v1/me/bookmarks/:id": [
+    "P07"
+  ],
+  "PUT /api/v1/me/progress/:topic": [
+    "P05"
+  ],
+  "PUT /api/v1/me/resume": [
+    "P39"
+  ]
+}

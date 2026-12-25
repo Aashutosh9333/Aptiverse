@@ -1,0 +1,25 @@
+# Canonical local PostgreSQL (B18: the duplicate docker-compose.yml was
+# removed — Docker Compose prefers compose.yaml, and the two files
+# disagreed on port/user/password, so the documented quickstart could
+# start a database the API .env.example could not connect to).
+# Set POSTGRES_PASSWORD in a root .env (see .env.example) to the same
+# password used in apps/api/.env DATABASE_URL. Local development only;
+# production uses a managed PostgreSQL (see docs/backend/B18/).
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: aptiverse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in root .env}
+      POSTGRES_DB: aptiverse
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aptiverse -d aptiverse"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  pgdata:

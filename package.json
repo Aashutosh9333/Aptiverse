@@ -1,0 +1,33 @@
+{
+  "name": "aptiverse",
+  "private": true,
+  "packageManager": "pnpm@10.12.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "typecheck": "turbo typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "vitest run --passWithNoTests",
+    "test:integration": "vitest run --config tests/integration/vitest.config.ts",
+    "test:e2e": "playwright test",
+    "db:validate": "pnpm --filter @aptiverse/api exec prisma validate",
+    "db:generate": "pnpm --filter @aptiverse/api db:generate",
+    "db:migrate": "pnpm --filter @aptiverse/api db:migrate",
+    "db:migrate:deploy": "pnpm --filter @aptiverse/api exec prisma migrate deploy",
+    "db:seed": "pnpm --filter @aptiverse/api exec tsx prisma/seed.ts",
+    "db:studio": "pnpm --filter @aptiverse/api exec prisma studio"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "typescript": "^5.8.3",
+    "prettier": "^3.5.0",
+    "eslint": "^9.0.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^3.2.0",
+    "@playwright/test": "^1.52.0"
+  }
+}

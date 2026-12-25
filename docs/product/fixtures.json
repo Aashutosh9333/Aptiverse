@@ -1,0 +1,696 @@
+{
+  "resources": [
+    {
+      "id": "odin",
+      "title": "Foundations",
+      "type": "course",
+      "tags": [
+        "web",
+        "javascript",
+        "git"
+      ],
+      "url": "https://www.theodinproject.com/paths/foundations/courses/foundations",
+      "exercise": "Pick a single project and list what a user should be able to do."
+    },
+    {
+      "id": "web",
+      "title": "MDN Learn Web Development",
+      "type": "course",
+      "tags": [
+        "web",
+        "html",
+        "css"
+      ],
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+      "exercise": "Sketch how to present a title, source and one exercise on a small screen."
+    },
+    {
+      "id": "functions",
+      "title": "MDN Functions",
+      "type": "docs",
+      "tags": [
+        "javascript",
+        "functions"
+      ],
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+      "exercise": "Write a function that checks if an entry has one tag."
+    },
+    {
+      "id": "filter",
+      "title": "MDN Array.filter",
+      "type": "docs",
+      "tags": [
+        "javascript",
+        "arrays",
+        "functions"
+      ],
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
+      "exercise": "Return the entries tagged arrays and compare the output with a hand-written list."
+    },
+    {
+      "id": "map",
+      "title": "MDN Array.map",
+      "type": "docs",
+      "tags": [
+        "javascript",
+        "arrays",
+        "functions"
+      ],
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+      "exercise": "Make a list containing just the titles of matching records."
+    },
+    {
+      "id": "closures",
+      "title": "MDN Closures",
+      "type": "docs",
+      "tags": [
+        "javascript",
+        "functions",
+        "closures"
+      ],
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
+      "exercise": "Create two predicates that remember different tags and test them independently."
+    },
+    {
+      "id": "node-test",
+      "title": "Node.js Test Runner",
+      "type": "docs",
+      "tags": [
+        "testing",
+        "javascript",
+        "node"
+      ],
+      "url": "https://nodejs.org/api/test.html",
+      "exercise": "Write a test for an unknown tag that returns no results."
+    },
+    {
+      "id": "git",
+      "title": "Pro Git",
+      "type": "docs",
+      "tags": [
+        "git",
+        "version-control"
+      ],
+      "url": "https://git-scm.com/book/en/v2",
+      "exercise": "Use a local branch and check the difference before committing."
+    },
+    {
+      "id": "hello",
+      "title": "GitHub Hello World",
+      "type": "project",
+      "tags": [
+        "git",
+        "github",
+        "collaboration"
+      ],
+      "url": "https://docs.github.com/en/get-started/using-github/hello-world",
+      "exercise": "Practise a change in your own repository and explain what changed."
+    },
+    {
+      "id": "first",
+      "title": "First Contributions",
+      "type": "project",
+      "tags": [
+        "git",
+        "github",
+        "collaboration"
+      ],
+      "url": "https://github.com/firstcontributions/first-contributions",
+      "exercise": "Read the workflow, then rehearse the steps on a personal practice repository."
+    },
+    {
+      "id": "react",
+      "title": "React Quick Start",
+      "type": "docs",
+      "tags": [
+        "javascript",
+        "web",
+        "react"
+      ],
+      "url": "https://react.dev/learn",
+      "exercise": "Sketch a component that accepts one resource as a prop."
+    },
+    {
+      "id": "ts",
+      "title": "TypeScript Handbook",
+      "type": "docs",
+      "tags": [
+        "typescript",
+        "web"
+      ],
+      "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+      "exercise": "Define a type for one catalogue entry and explain which fields are required."
+    },
+    {
+      "id": "express",
+      "title": "Express Hello World",
+      "type": "docs",
+      "tags": [
+        "javascript",
+        "node",
+        "backend"
+      ],
+      "url": "https://expressjs.com/en/starter/hello-world.html",
+      "exercise": "Plan the response of a read-only catalogue endpoint."
+    },
+    {
+      "id": "pg",
+      "title": "PostgreSQL Tutorial",
+      "type": "docs",
+      "tags": [
+        "sql",
+        "database",
+        "backend"
+      ],
+      "url": "https://www.postgresql.org/docs/current/tutorial.html",
+      "exercise": "Design a table for resources and a second table for tags."
+    },
+    {
+      "id": "wai",
+      "title": "W3C Accessibility Tutorials",
+      "type": "docs",
+      "tags": [
+        "web",
+        "design",
+        "accessibility"
+      ],
+      "url": "https://www.w3.org/WAI/tutorials/",
+      "exercise": "Create a keyboard checklist for a searchable library."
+    },
+    {
+      "id": "sklearn",
+      "title": "Scikit-learn Machine Learning in Python",
+      "type": "paper",
+      "tags": [
+        "python",
+        "ml",
+        "research"
+      ],
+      "url": "https://jmlr.org/papers/v12/pedregosa11a.html",
+      "exercise": "Find the software problem described by the authors and one method they support."
+    },
+    {
+      "id": "attention",
+      "title": "Attention Is All You Need",
+      "type": "paper",
+      "tags": [
+        "ml",
+        "research",
+        "ai"
+      ],
+      "url": "https://arxiv.org/abs/1706.03762",
+      "exercise": "Identify a task, an evaluation measure and one limitation of your interpretation."
+    },
+    {
+      "id": "mit",
+      "title": "MIT OpenCourseWare",
+      "type": "course",
+      "tags": [
+        "math",
+        "engineering",
+        "science"
+      ],
+      "url": "https://ocw.mit.edu/",
+      "exercise": "Choose a course and find one prerequisite before adding it to your study plan."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "F01",
+      "level": 1,
+      "title": "windows.md with a beginner\u2019s PowerShell walkthrough",
+      "acceptance": "A first-time user can open the project folder, run a command and recognize a successful result.",
+      "projectId": "finder",
+      "status": "proposal"
+    },
+    {
+      "id": "F02",
+      "level": 1,
+      "title": "no-install.md with a browser-only contribution path",
+      "acceptance": "A learner can propose a documentation change without a terminal and knows how to request a test run.",
+      "projectId": "finder",
+      "status": "proposal"
+    },
+    {
+      "id": "F03",
+      "level": 1,
+      "title": "marathi-arrays.md with a Marathi explanation of array filtering",
+      "acceptance": "A Marathi-speaking reviewer confirms the expected output and clear explanation. Preserve code identifiers.",
+      "projectId": "finder",
+      "status": "open",
+      "reviewerId": "r1"
+    },
+    {
+      "id": "F04",
+      "level": 1,
+      "title": "hindi-closures.md with a Hindi closure example",
+      "acceptance": "A Hindi-speaking reviewer predicts the output and identifies what each function remembers.",
+      "projectId": "finder",
+      "status": "proposal"
+    },
+    {
+      "id": "F05",
+      "level": 1,
+      "title": "map-vs-filter.md with two transformations on the same dataset",
+      "acceptance": "Show the two different outputs and a reason to use each.",
+      "projectId": "finder",
+      "status": "proposal"
+    },
+    {
+      "id": "F06",
+      "level": 1,
+      "title": "first-review.md with a newcomer\u2019s response to constructive feedback",
+      "acceptance": "Include a sample request for change, a revision and a respectful disagreement.",
+      "projectId": "finder",
+      "status": "proposal"
+    },
+    {
+      "id": "F07",
+      "level": 1,
+      "title": "read-a-paper.md with a three-question reading guide for the JMLR paper",
+      "acceptance": "Link the original paper and distinguish authors\u2019 claims from your interpretation.",
+      "projectId": "finder",
+      "status": "proposal"
+    },
+    {
+      "id": "F08",
+      "level": 1,
+      "title": "accessible-search.md with a keyboard test plan for a future search page",
+      "acceptance": "Include focus order, labels, zero-result announcements and a manual pass condition.",
+      "projectId": "finder",
+      "status": "proposal"
+    },
+    {
+      "id": "F09",
+      "level": 1,
+      "title": "resource-quality.md with a checklist for contributors",
+      "acceptance": "Apply the checklist to one current resource and show its source, access terms and learning outcome.",
+      "projectId": "finder",
+      "status": "proposal"
+    },
+    {
+      "id": "F10",
+      "level": 1,
+      "title": "search-examples.md comparing phrase search and exact tags",
+      "acceptance": "Demonstrate array versus --tag array versus --tag arrays using observed output.",
+      "projectId": "finder",
+      "status": "proposal"
+    },
+    {
+      "id": "F11",
+      "level": 2,
+      "title": "test/combination.test.js for a query matching one entry and a tag matching another",
+      "acceptance": "Combined search returns an empty list. Both individual filters return at least one result.",
+      "projectId": "finder",
+      "status": "open",
+      "reviewerId": "r1"
+    },
+    {
+      "id": "F12",
+      "level": 2,
+      "title": "test/invalid-entry.test.js for unknown types and absent tags",
+      "acceptance": "Each case points to the offending record and the right error.",
+      "projectId": "finder",
+      "status": "proposal"
+    },
+    {
+      "id": "F13",
+      "level": 2,
+      "title": "test/whitespace.test.js for empty and whitespace-only search inputs",
+      "acceptance": "Blank query and tag return the original ordering. Tabs and outer spaces are covered.",
+      "projectId": "finder",
+      "status": "proposal"
+    },
+    {
+      "id": "F14",
+      "level": 2,
+      "title": "test/cli-flags.test.js for malformed command options",
+      "acceptance": "Repeated tags and a missing value exit with an error. A valid tag succeeds.",
+      "projectId": "finder",
+      "status": "proposal"
+    },
+    {
+      "id": "F15",
+      "level": 2,
+      "title": "Reject duplicate tags within an entry in src/finder.js",
+      "acceptance": "A repeated tag fails with a useful error. Different valid tags still pass. Test both.",
+      "projectId": "finder",
+      "status": "proposal"
+    },
+    {
+      "id": "F16",
+      "level": 2,
+      "title": "Reject a source URL with accidental leading or trailing spaces",
+      "acceptance": "Show the current acceptance, add a validation error and cover a clean URL.",
+      "projectId": "finder",
+      "status": "proposal"
+    },
+    {
+      "id": "F17",
+      "level": 3,
+      "title": "Exact --type filter",
+      "acceptance": "--type docs --tag arrays includes only documentation with that exact tag. A course titled \u201cDocs\u201d must be excluded. Test blank, unknown and zero-result cases.",
+      "projectId": "finder",
+      "status": "in_review",
+      "reviewerId": "r1"
+    },
+    {
+      "id": "F18",
+      "level": 3,
+      "title": "--list-tags discovery command",
+      "acceptance": "Print a sorted unique tag list and counts. Include a fixture where a tag appears on multiple entries. Document behavior when combined with a query.",
+      "projectId": "finder",
+      "status": "proposal"
+    },
+    {
+      "id": "F19",
+      "level": 3,
+      "title": "Optional --json output",
+      "acceptance": "Standard output parses as a JSON array, including when no results match. Send errors to standard error. Do not alter default human-readable output.",
+      "projectId": "finder",
+      "status": "proposal"
+    },
+    {
+      "id": "F20",
+      "level": 3,
+      "title": "Optional --limit for a small terminal",
+      "acceptance": "Respect a positive integer after matching. Reject zero, negative, fractional and missing values. Preserve order and state whether more results exist.",
+      "projectId": "finder",
+      "status": "proposal"
+    },
+    {
+      "id": "F21",
+      "level": 4,
+      "title": "Design a versioned resource schema for optional language and access-review dates",
+      "acceptance": "Provide a small migration, round-trip sample, backward-compatible reader and tested rollback. Require design approval first.",
+      "projectId": "finder",
+      "status": "proposal"
+    },
+    {
+      "id": "F22",
+      "level": 4,
+      "title": "Design a local review report for catalogue health",
+      "acceptance": "Flag missing metadata and overdue reviews using a controllable test date. Keep it offline, deterministic and readable. Coordinate with F21.",
+      "projectId": "finder",
+      "status": "proposal"
+    },
+    {
+      "id": "F23",
+      "level": 5,
+      "title": "Mentor a contributor through a reviewed change",
+      "acceptance": "With their consent, document one specific improvement and what helped. An independent maintainer confirms the review.",
+      "projectId": "finder",
+      "status": "proposal"
+    },
+    {
+      "id": "F24",
+      "level": 5,
+      "title": "Coordinate a rehearsal release",
+      "acceptance": "Document the changes, checks, owner and rollback. Demonstrate recovery on a disposable local copy. Publishing authority remains with the project owner.",
+      "projectId": "finder",
+      "status": "proposal"
+    }
+  ],
+  "path": {
+    "slug": "javascript",
+    "title": "JavaScript for web developers",
+    "version": 1,
+    "level": "Beginner",
+    "modules": [
+      {
+        "id": 1,
+        "title": "Fundamentals",
+        "status": "planned"
+      },
+      {
+        "id": 2,
+        "title": "Functions",
+        "status": "planned"
+      },
+      {
+        "id": 3,
+        "title": "Arrays and objects",
+        "status": "ready"
+      },
+      {
+        "id": 4,
+        "title": "Scope and closures",
+        "status": "ready"
+      },
+      {
+        "id": 5,
+        "title": "Asynchronous JavaScript",
+        "status": "planned"
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "arrays",
+      "pathSlug": "javascript",
+      "moduleId": 3,
+      "version": 1,
+      "minutes": 20,
+      "lang": "en",
+      "title": "Pick the right resources",
+      "bodyMarkdown": "# 01 \u00b7 Pick the right resources\n\n**Goal** \u2014 Write a filter that shows only useful entries. Allow 15\u201325 minutes. If functions are unfamiliar, skim [MDN Functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions) first.\n\nImagine you have 20 minutes to revise arrays. You want documentation with the tag `arrays`.\n\n```js\nconst items = [\n  { title: \"Filter\", type: \"docs\", tags: [\"arrays\"] },\n  { title: \"Video\", type: \"course\", tags: [\"arrays\"] },\n  { title: \"Scope\", type: \"docs\", tags: [\"functions\"] }\n];\nconst result = items.filter(item =>\n  item.type === \"docs\" && item.tags.includes(\"arrays\")\n);\nconsole.log(result.map(item => item.title));\n```\n\n**Before running it** \u2014 Write down your predicted result. For each item, evaluate the two conditions separately. Why does Video fail? What does the callback return?\n\n**Try it** \u2014 Save the snippet as `personal/arrays.js` in a local personal folder and run `node personal/arrays.js`. Change the tag to `sql`. Replace `&&` with `||` and compare the two outputs after restoring `arrays`.\n\n**Check yourself**\n\n- The first result is `[\"Filter\"]`. Video fails the type check and Scope fails the tag check.\n- Using `sql` with the original conditions gives an empty array.\n- With `arrays` and `||`, all three titles qualify. Each satisfies at least one condition.\n- `filter` chooses entries. `map` turns each chosen object into its title. Neither step here changes the original list.\n\n**Take it into the project** \u2014 Run `node src/cli.js docs --tag arrays`, then read `search` in `src/finder.js`. Explain why a text match for docs could differ from requiring the exact type docs. Task F17 is a chance to implement that distinction once the maintainer opens it.\n\n**Private note** \u2014 Write one sentence about a mistake you made, an example and a test that would catch it. Keep the note out of the public contribution.\n\n[Read the filter reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) \u00b7 [Next exercise](/learn/javascript/closures)\n",
+      "resourceIds": [
+        "filter",
+        "map",
+        "functions"
+      ]
+    },
+    {
+      "id": "closures",
+      "pathSlug": "javascript",
+      "moduleId": 4,
+      "version": 1,
+      "minutes": 20,
+      "lang": "en",
+      "title": "Make search remember a tag",
+      "bodyMarkdown": "# 02 \u00b7 Make search remember a tag\n\n**Goal** \u2014 Explain why each saved filter remembers a different tag. Allow 15\u201325 minutes.\n\n```js\nfunction makeTagFilter(tag) {\n  const wanted = tag.trim().toLowerCase();\n  return entry => wanted === \"\" || entry.tags.includes(wanted);\n}\nconst hasJS = makeTagFilter(\" JavaScript \");\nconst hasWeb = makeTagFilter(\"web\");\nconst example = { tags: [\"javascript\", \"arrays\"] };\nconsole.log(hasJS(example), hasWeb(example), hasJS(example));\n```\n\n**Predict first.** Which values will be printed? Did the second call replace the first function\u2019s remembered tag?\n\n**Check.** The output is `true false true`. Each call creates a new local `wanted` binding. The inner function keeps access to that binding after the outer function returns. This combination of a function and its surrounding lexical environment is a closure.\n\n**Practice.** Create `makeTypeFilter(type)` for exact matches. Decide what blank input should mean. Show that a paper filter and a course filter stay independent. Write one test for each and explain your choice for blank input.\n\n**Project link.** Read `src/finder.js` and the test called \u201ctwo closures keep independent state.\u201d Try `node src/cli.js --tag closures`. Explain why normalizing the requested tag once is useful.\n\n**Shareable evidence.** A reviewer should see the inputs, result, one edge case and a short description of what you implemented. Keep unfinished practice private unless you want feedback.\n\n[Read the closure reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures) \u00b7 [Choose a task](/tasks/F17)\n",
+      "resourceIds": [
+        "closures",
+        "functions"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "x1",
+      "topicId": "arrays",
+      "version": 1,
+      "prompt": "Which titles remain when both the docs and arrays conditions must pass?",
+      "choices": [
+        "Filter and Video",
+        "Filter",
+        "Scope"
+      ],
+      "correctIndex": 1,
+      "feedback": "Video is a course. Scope lacks the arrays tag. Only Filter passes both checks."
+    },
+    {
+      "id": "x2",
+      "topicId": "closures",
+      "version": 1,
+      "prompt": "What does calling hasJS, hasWeb, then hasJS on the same example print?",
+      "choices": [
+        "true false true",
+        "true false false",
+        "false true false"
+      ],
+      "correctIndex": 0,
+      "feedback": "Each returned function remembers its own normalized tag."
+    }
+  ],
+  "people": [
+    {
+      "id": "u1",
+      "name": "Neha Patil",
+      "handle": "neha-demo",
+      "role": "learner"
+    },
+    {
+      "id": "r1",
+      "name": "Kabir Shah",
+      "role": "reviewer"
+    },
+    {
+      "id": "h1",
+      "name": "Tara Roy",
+      "role": "recruiter",
+      "organizationId": "o1"
+    }
+  ],
+  "progress": [
+    {
+      "userId": "u1",
+      "topicId": "arrays",
+      "status": "complete",
+      "position": "end"
+    },
+    {
+      "userId": "u1",
+      "topicId": "closures",
+      "status": "reading",
+      "position": "prediction"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "a1",
+      "userId": "u1",
+      "exerciseId": "x1",
+      "version": 1,
+      "selectedIndex": 1,
+      "result": "correct"
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "workspaceId": "w1",
+      "ownerId": "u1",
+      "topicId": "arrays",
+      "title": "Filter before mapping",
+      "revision": 2,
+      "visibility": "private",
+      "doc": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Use filter to choose records, then map to return titles. Test an unknown tag with an empty result."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "workspaces": [
+    {
+      "id": "w1",
+      "ownerId": "u1",
+      "name": "My learning notes"
+    }
+  ],
+  "projects": [
+    {
+      "id": "finder",
+      "name": "Open Resource Finder",
+      "objective": "Find a free resource by topic and exact type.",
+      "skills": [
+        "JavaScript",
+        "Git",
+        "Testing"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c17",
+      "taskId": "F17",
+      "userId": "u1",
+      "status": "submitted"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "s17",
+      "claimId": "c17",
+      "authorId": "u1",
+      "title": "Filter catalogue entries by exact type",
+      "currentRevisionId": "v2",
+      "status": "awaiting_review",
+      "source": "practice",
+      "upstream": "No live pull request"
+    }
+  ],
+  "revisions": [
+    {
+      "id": "v1",
+      "submissionId": "s17",
+      "summary": "Added a type check and a combined tag test."
+    },
+    {
+      "id": "v2",
+      "submissionId": "s17",
+      "summary": "Added empty-result and unknown-type tests after feedback.",
+      "testSummary": "3 passing examples",
+      "aiDisclosure": "No AI assistance declared in this example."
+    }
+  ],
+  "reviews": [
+    {
+      "id": "d1",
+      "revisionId": "v1",
+      "reviewerId": "r1",
+      "decision": "revise",
+      "note": "Add a test for a tag and type with no overlap."
+    }
+  ],
+  "afterApproval": {
+    "applyOnlyAfter": "Independent reviewer accepts v2 in the demo. Reset to return to pending review.",
+    "review": {
+      "id": "d2",
+      "revisionId": "v2",
+      "reviewerId": "r1",
+      "decision": "approve",
+      "note": "The combined filter and zero-result checks match the brief."
+    },
+    "evidence": {
+      "id": "e17",
+      "ownerId": "u1",
+      "revisionId": "v2",
+      "visibility": "private",
+      "status": "reviewed practice",
+      "skills": [
+        "JavaScript",
+        "Testing"
+      ],
+      "grants": []
+    },
+    "submissionStatus": "approved",
+    "taskStatus": "done"
+  },
+  "organizations": [
+    {
+      "id": "o1",
+      "name": "Sample Studio",
+      "verified": true,
+      "simulated": true
+    }
+  ],
+  "jobs": [
+    {
+      "id": "j1",
+      "organizationId": "o1",
+      "title": "Junior web developer",
+      "workMode": "Remote \u00b7 India",
+      "pay": "\u20b94\u20136 lakh per year",
+      "skills": [
+        "JavaScript",
+        "Testing"
+      ],
+      "status": "demo only"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "m1",
+      "userId": "u1",
+      "message": "Your second revision is waiting for review.",
+      "href": "/submissions/s17"
+    }
+  ],
+  "scenarios": {
+    "guest": "Anonymous draft before sign-in. Preserve on cancellation. Transfer once after success.",
+    "learner": "One of two published lessons complete. Resume closures. Task F17 has a second revision.",
+    "reviewer": "Switch demo identity to r1. Approval unlocks the private practice record.",
+    "recruiter": "No evidence is accessible until u1 grants o1 access. Revoking the grant hides it again."
+  }
+}

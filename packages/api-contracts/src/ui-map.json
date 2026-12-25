@@ -1,0 +1,1972 @@
+{
+  "pages": [
+    {
+      "id": "P01",
+      "group": "Discover",
+      "name": "Welcome",
+      "route": "/",
+      "access": "Public",
+      "action": "Try a free lesson",
+      "example": "/",
+      "detail": "Show the JavaScript path, one lesson preview, three contribution levels as examples and a link to all five. Start without registration.",
+      "edge": "No featured content \u2192 open the full catalogue.",
+      "phase": 1,
+      "api": [
+        "GET /api/v1/paths",
+        "GET /api/v1/projects"
+      ]
+    },
+    {
+      "id": "P02",
+      "group": "Learn",
+      "name": "My home",
+      "route": "/home",
+      "access": "Guest or member",
+      "action": "Resume the next activity",
+      "example": "/home",
+      "detail": "Show Neha\u2019s 1 of 2 published lessons, the closures bookmark, private draft and pending F17 review. Offer optional goals.",
+      "edge": "New guest \u2192 choose a path. A signed-out visitor can start a topic.",
+      "phase": 1,
+      "api": [
+        "GET /api/v1/home",
+        "GET /api/v1/me",
+        "PATCH /api/v1/me/goals"
+      ]
+    },
+    {
+      "id": "P03",
+      "group": "Learn",
+      "name": "Course catalogue",
+      "route": "/learn",
+      "access": "Public",
+      "action": "Find a path",
+      "example": "/learn?skill=javascript",
+      "detail": "Group paths by discipline, skill, level and language. Show published content counts. Start with one available path.",
+      "edge": "No match \u2192 clear filters. Planned paths have no start button.",
+      "phase": 1,
+      "api": [
+        "GET /api/v1/paths"
+      ]
+    },
+    {
+      "id": "P04",
+      "group": "Learn",
+      "name": "Path overview",
+      "route": "/learn/[pathSlug]",
+      "access": "Public",
+      "action": "Start or resume a module",
+      "example": "/learn/javascript",
+      "detail": "List five modules in order. Mark the three planned modules and offer a prerequisite reference before the two available topics.",
+      "edge": "Unpublished path \u2192 unavailable. Pin the selected version when the learner joins.",
+      "phase": 1,
+      "api": [
+        "GET /api/v1/paths/:slug",
+        "GET /api/v1/me/progress",
+        "POST /api/v1/paths/:slug/enrollments"
+      ]
+    },
+    {
+      "id": "P05",
+      "group": "Learn",
+      "name": "Interactive lesson",
+      "route": "/learn/[pathSlug]/[topicId]",
+      "access": "Public \u00b7 guest saves",
+      "action": "Try an exercise and save a note",
+      "example": "/learn/javascript/arrays",
+      "detail": "Show a worked example, predicted output, exercise, feedback and references. Keep notes and optional cited AI help next to the lesson.",
+      "edge": "Keep answers on retry. Show source links at the AI cap. Require a guest session only for saved work.",
+      "phase": 1,
+      "api": [
+        "GET /api/v1/topics/:id",
+        "POST /api/v1/exercises/:id/attempts",
+        "PUT /api/v1/me/progress/:topic",
+        "POST /api/v1/workspaces/:id/pages",
+        "POST /api/v1/ai/answers",
+        "POST /api/v1/ai/answers/:id/feedback"
+      ]
+    },
+    {
+      "id": "P06",
+      "group": "Workspace",
+      "name": "Notes and editor",
+      "route": "/workspace",
+      "access": "Guest or member",
+      "action": "Edit a private note",
+      "example": "/workspace?note=n1",
+      "detail": "Use a note list and editor with source backlink, autosave, revisions and restore. Open a note by query parameter.",
+      "edge": "A stale save keeps both drafts. Guest notes never enter a shared workspace.",
+      "phase": 1,
+      "api": [
+        "GET /api/v1/workspaces/:id/pages",
+        "GET /api/v1/pages/:id",
+        "POST /api/v1/workspaces/:id/pages",
+        "PATCH /api/v1/pages/:id",
+        "GET /api/v1/pages/:id/versions",
+        "POST /api/v1/pages/:id/restore",
+        "POST /api/v1/workspaces",
+        "POST /api/v1/workspaces/:id/invites"
+      ]
+    },
+    {
+      "id": "P07",
+      "group": "Discover",
+      "name": "Free resource library",
+      "route": "/library",
+      "access": "Public \u00b7 guest saves",
+      "action": "Open or bookmark a source",
+      "example": "/library?type=docs&item=filter",
+      "detail": "List 18 entries with type, provider, tags, link and exercise. Details open beside results. Books, courses and papers share the same view.",
+      "edge": "Flag broken links. Keep the list position when closing a preview.",
+      "phase": 1,
+      "api": [
+        "GET /api/v1/resources",
+        "GET /api/v1/resources/:id",
+        "PUT /api/v1/me/bookmarks/:id",
+        "DELETE /api/v1/me/bookmarks/:id"
+      ]
+    },
+    {
+      "id": "P08",
+      "group": "Contribute",
+      "name": "Open-source board",
+      "route": "/open-source",
+      "access": "Public",
+      "action": "Find a supported task",
+      "example": "/open-source?level=1",
+      "detail": "Use one board for all levels. Filter by project, skills, level and available reviewer. Label the 24 proposals and practice states honestly.",
+      "edge": "If a reviewer is missing, disable claim and suggest a practice task.",
+      "phase": 1,
+      "api": [
+        "GET /api/v1/tasks",
+        "GET /api/v1/projects/:id/tasks"
+      ]
+    },
+    {
+      "id": "P09",
+      "group": "Contribute",
+      "name": "Task brief",
+      "route": "/tasks/[taskId]",
+      "access": "Public \u00b7 member claims",
+      "action": "Claim and submit work",
+      "example": "/tasks/F03",
+      "detail": "Show the acceptance check, reviewer, estimated effort and prerequisites. Use an inline claim panel and submission form with attribution.",
+      "edge": "On a claim conflict, refresh availability and offer a similar task. Guests keep their draft through sign-in.",
+      "phase": 1,
+      "api": [
+        "GET /api/v1/tasks/:id",
+        "POST /api/v1/tasks/:id/claims",
+        "DELETE /api/v1/claims/:id",
+        "POST /api/v1/claims/:id/submissions"
+      ]
+    },
+    {
+      "id": "P10",
+      "group": "Contribute",
+      "name": "Submission timeline",
+      "route": "/submissions/[submissionId]",
+      "access": "Author or assigned reviewer",
+      "action": "Read feedback and revise",
+      "example": "/submissions/s17",
+      "detail": "Display F17, both revisions, tests and reviewer comments. Separate practice, review approval and upstream merge status.",
+      "edge": "A newer revision invalidates pending approval. Retain earlier decisions.",
+      "phase": 1,
+      "api": [
+        "GET /api/v1/submissions/:id",
+        "POST /api/v1/submissions/:id/revisions"
+      ]
+    },
+    {
+      "id": "P11",
+      "group": "Review",
+      "name": "Review a revision",
+      "route": "/reviews/[revisionId]",
+      "access": "Assigned reviewer",
+      "action": "Request changes or approve",
+      "example": "/reviews/v2",
+      "detail": "Compare v1 with v2. Check the brief, validation, understanding and collaboration. Record a reason for each decision.",
+      "edge": "Reject self-review and stale decisions. Require fresh authentication for an approval.",
+      "phase": 1,
+      "api": [
+        "GET /api/v1/revisions/:id",
+        "POST /api/v1/revisions/:id/reviews"
+      ]
+    },
+    {
+      "id": "P12",
+      "group": "Career",
+      "name": "Evidence record",
+      "route": "/evidence/[evidenceId]",
+      "access": "Owner or permitted viewer",
+      "action": "Inspect or share proof",
+      "example": "/evidence/e17",
+      "detail": "After approval, show contribution, checks, attribution and status. Offer time-limited access, public opt-in and revocation to the owner.",
+      "edge": "Pending approval has no evidence ID. Deny expired grants. Omit notes and non-shared fields.",
+      "phase": 1,
+      "api": [
+        "GET /api/v1/evidence/:id",
+        "POST /api/v1/evidence/:id/grants",
+        "DELETE /api/v1/evidence/:id/grants/:grant",
+        "PATCH /api/v1/evidence/:id/visibility"
+      ]
+    },
+    {
+      "id": "P13",
+      "group": "Discover",
+      "name": "Global search",
+      "route": "/search",
+      "access": "Public or scoped",
+      "action": "Search across tools",
+      "example": "/search?q=arrays",
+      "detail": "Group results by lesson, resource, project and permitted notes. Preserve the entered query and filters.",
+      "edge": "Never reveal private titles, snippets or counts to other users.",
+      "phase": 2,
+      "api": [
+        "GET /api/v1/search"
+      ]
+    },
+    {
+      "id": "P14",
+      "group": "Learn",
+      "name": "Learning progress",
+      "route": "/progress",
+      "access": "Guest or member",
+      "action": "Choose what to revise",
+      "example": "/progress?path=javascript",
+      "detail": "Separate completion, attempts, saved resources and reviewed contributions. Link to the next unfinished lesson.",
+      "edge": "Exclude planned modules from completion. Empty activity has no invented score.",
+      "phase": 2,
+      "api": [
+        "GET /api/v1/me/progress",
+        "GET /api/v1/me/attempts",
+        "GET /api/v1/me/bookmarks",
+        "GET /api/v1/me/evidence"
+      ]
+    },
+    {
+      "id": "P15",
+      "group": "Contribute",
+      "name": "Project catalogue",
+      "route": "/projects",
+      "access": "Public",
+      "action": "Explore projects",
+      "example": "/projects",
+      "detail": "Show project intent, technologies, entry levels and mentor availability. Include Open Resource Finder.",
+      "edge": "Hide private projects and archived openings.",
+      "phase": 2,
+      "api": [
+        "GET /api/v1/projects"
+      ]
+    },
+    {
+      "id": "P16",
+      "group": "Contribute",
+      "name": "Project workspace",
+      "route": "/projects/[projectId]",
+      "access": "Public or project member",
+      "action": "Find work or manage tasks",
+      "example": "/projects/finder?tab=tasks",
+      "detail": "Include brief, milestones, resources, contributors and tasks. Maintainers can draft a task, assign a reviewer and connect a repository separately.",
+      "edge": "Private repo \u2192 hide inaccessible details. Do not expand sign-in permissions automatically.",
+      "phase": 2,
+      "api": [
+        "GET /api/v1/projects/:id",
+        "GET /api/v1/projects/:id/tasks",
+        "POST /api/v1/projects/:id/tasks",
+        "PATCH /api/v1/tasks/:id",
+        "POST /api/v1/projects/:id/repositories"
+      ]
+    },
+    {
+      "id": "P17",
+      "group": "Review",
+      "name": "Review queue",
+      "route": "/reviews",
+      "access": "Reviewer",
+      "action": "Open the next assigned revision",
+      "example": "/reviews",
+      "detail": "Group by due time, level and blocked status. Provide backup reviewer escalation.",
+      "edge": "Exclude own work. If no assignments remain, show an empty queue.",
+      "phase": 2,
+      "api": [
+        "GET /api/v1/me/reviews",
+        "POST /api/v1/revisions/:id/escalations"
+      ]
+    },
+    {
+      "id": "P18",
+      "group": "Career",
+      "name": "Portfolio editor",
+      "route": "/portfolio",
+      "access": "Member",
+      "action": "Choose public work",
+      "example": "/portfolio?tab=evidence",
+      "detail": "Edit summary, skills, handle and visibility. Preview the exact public selection before publication.",
+      "edge": "Start private. Hide a withdrawn evidence item immediately.",
+      "phase": 2,
+      "api": [
+        "GET /api/v1/me",
+        "GET /api/v1/me/evidence",
+        "PATCH /api/v1/me/profile",
+        "PATCH /api/v1/evidence/:id/visibility"
+      ]
+    },
+    {
+      "id": "P19",
+      "group": "Career",
+      "name": "Public portfolio",
+      "route": "/p/[handle]",
+      "access": "Public opt-in",
+      "action": "Inspect published work",
+      "example": "/p/neha-demo",
+      "detail": "Render verified public fields, permitted evidence and declared provenance. Show this example only after simulated publishing.",
+      "edge": "Return unavailable for private profiles. Suppress stale cached public evidence on revocation.",
+      "phase": 2,
+      "api": [
+        "GET /api/v1/p/:handle"
+      ]
+    },
+    {
+      "id": "P20",
+      "group": "Career",
+      "name": "Job board",
+      "route": "/jobs",
+      "access": "Public",
+      "action": "Filter verified openings",
+      "example": "/jobs?skill=testing",
+      "detail": "Show location, pay range, required skills and closing date. The sample job is fictional.",
+      "edge": "Exclude expired and unverified postings.",
+      "phase": 2,
+      "api": [
+        "GET /api/v1/jobs"
+      ]
+    },
+    {
+      "id": "P21",
+      "group": "Career",
+      "name": "Job and application",
+      "route": "/jobs/[jobId]",
+      "access": "Public \u00b7 member applies",
+      "action": "Apply with selected proof",
+      "example": "/jobs/j1",
+      "detail": "Show requirements, compensation and contact policy. Preview exactly what the employer may see before submitting.",
+      "edge": "Reject duplicates or closed roles. Confirm grants explicitly before attaching evidence.",
+      "phase": 2,
+      "api": [
+        "GET /api/v1/jobs/:id",
+        "GET /api/v1/me/evidence",
+        "POST /api/v1/evidence/:id/grants",
+        "POST /api/v1/jobs/:id/applications"
+      ]
+    },
+    {
+      "id": "P22",
+      "group": "Career",
+      "name": "My applications",
+      "route": "/applications",
+      "access": "Applicant",
+      "action": "Track or withdraw",
+      "example": "/applications?stage=applied",
+      "detail": "Show application events, invitation responses and current grant status. Use a drawer for details.",
+      "edge": "If a job closes, retain history. Explain that withdrawing and revoking access are distinct actions.",
+      "phase": 2,
+      "api": [
+        "GET /api/v1/me/applications",
+        "PATCH /api/v1/applications/:id",
+        "PATCH /api/v1/invitations/:id",
+        "DELETE /api/v1/evidence/:id/grants/:grant"
+      ]
+    },
+    {
+      "id": "P23",
+      "group": "Hire",
+      "name": "Hiring workspace",
+      "route": "/hire",
+      "access": "Organization member",
+      "action": "Verify a team and post a role",
+      "example": "/hire?tab=jobs",
+      "detail": "Switch organizations, verify membership, create a job and see moderation status. Use a form panel for new listings.",
+      "edge": "Unverified organizations can request verification but cannot publish.",
+      "phase": 2,
+      "api": [
+        "GET /api/v1/me/organizations",
+        "POST /api/v1/organizations",
+        "POST /api/v1/organizations/:id/verification",
+        "GET /api/v1/organizations/:id/jobs",
+        "POST /api/v1/organizations/:id/jobs"
+      ]
+    },
+    {
+      "id": "P24",
+      "group": "Hire",
+      "name": "Job pipeline",
+      "route": "/hire/jobs/[jobId]",
+      "access": "Verified hiring team",
+      "action": "Review applicants by skill",
+      "example": "/hire/jobs/j1",
+      "detail": "Show listing status, applicants, consented skill evidence and hiring stages. Edit or close the opening.",
+      "edge": "Return no records outside the current organization. No automatic rejection based on missing proof.",
+      "phase": 2,
+      "api": [
+        "GET /api/v1/jobs/:id",
+        "PATCH /api/v1/jobs/:id",
+        "GET /api/v1/jobs/:id/applicants"
+      ]
+    },
+    {
+      "id": "P25",
+      "group": "Hire",
+      "name": "Candidate review",
+      "route": "/hire/applications/[applicationId]",
+      "access": "Assigned hiring team",
+      "action": "Inspect shared work and invite",
+      "example": "/hire/applications/ap1",
+      "detail": "Show role-specific evidence, reviewer rationale, stage timeline and invitation composer. Use a human decision.",
+      "edge": "Recheck grants before every view. Apply contact limits and block unrelated requests.",
+      "phase": 2,
+      "api": [
+        "GET /api/v1/applications/:id",
+        "GET /api/v1/evidence/:id",
+        "PATCH /api/v1/applications/:id",
+        "POST /api/v1/applications/:id/invitations"
+      ]
+    },
+    {
+      "id": "P26",
+      "group": "Account",
+      "name": "Inbox",
+      "route": "/inbox",
+      "access": "Member",
+      "action": "Read feedback and respond",
+      "example": "/inbox?tab=invites",
+      "detail": "Combine review updates, application invitations and workspace invites. Open the original item from the event.",
+      "edge": "Show an expired invitation as read-only. Recheck access on deep links.",
+      "phase": 2,
+      "api": [
+        "GET /api/v1/notifications",
+        "PATCH /api/v1/notifications/:id",
+        "PATCH /api/v1/invitations/:id"
+      ]
+    },
+    {
+      "id": "P27",
+      "group": "Account",
+      "name": "Settings and security",
+      "route": "/settings",
+      "access": "Member",
+      "action": "Manage account and privacy",
+      "example": "/settings?tab=security",
+      "detail": "B08 real settings: account, appearance/localization, password/MFA/sessions/connected accounts (Better Auth), privacy, notifications, messaging, learning/developer/career preferences, blocked users, organizations, data export, deactivation/deletion. Unconfigured email/OAuth/push/passkeys are labelled unavailable.",
+      "edge": "Require reauthentication before sensitive changes. Preserve a valid recovery path.",
+      "phase": 2,
+      "api": [
+        "GET /api/v1/me/settings",
+        "PATCH /api/v1/me/settings/:category",
+        "GET /api/v1/me/settings/security/sessions",
+        "GET /api/v1/me/settings/security/events",
+        "GET /api/v1/me/settings/connected-accounts",
+        "GET /api/v1/me/settings/blocked",
+        "GET /api/v1/me/settings/organizations",
+        "GET /api/v1/me/settings/data/exports",
+        "GET /api/v1/notifications"
+      ]
+    },
+    {
+      "id": "P28",
+      "group": "Studio",
+      "name": "Curriculum studio",
+      "route": "/studio",
+      "access": "Editor or publisher",
+      "action": "Manage paths and resources",
+      "example": "/studio?tab=paths",
+      "detail": "List draft topics, prerequisites, language versions and resource checks. Create a path, resource or lesson in a panel.",
+      "edge": "Flag duplicate links, missing rights and invalid prerequisites before publishing.",
+      "phase": 2,
+      "api": [
+        "GET /api/v1/manage/paths",
+        "POST /api/v1/manage/paths",
+        "PATCH /api/v1/manage/paths/:id",
+        "POST /api/v1/manage/topics",
+        "POST /api/v1/manage/resources",
+        "PATCH /api/v1/manage/resources/:id"
+      ]
+    },
+    {
+      "id": "P29",
+      "group": "Studio",
+      "name": "Lesson editor",
+      "route": "/studio/topics/[topicId]",
+      "access": "Editor or publisher",
+      "action": "Preview and publish a version",
+      "example": "/studio/topics/arrays",
+      "detail": "Edit lesson blocks, examples, exercises, answer keys, citations and translations. Reuse the learner renderer for preview.",
+      "edge": "Stale versions open conflict resolution. Only publishers can release a new version.",
+      "phase": 2,
+      "api": [
+        "GET /api/v1/manage/topics/:id",
+        "PATCH /api/v1/manage/topics/:id",
+        "POST /api/v1/manage/topics/:id/publish"
+      ]
+    },
+    {
+      "id": "P30",
+      "group": "Operations",
+      "name": "Operations console",
+      "route": "/admin",
+      "access": "Scoped staff",
+      "action": "Review queues and service health",
+      "example": "/admin?tab=verification",
+      "detail": "Use permission-filtered queues for reports, organization checks, jobs, audit, failed work, usage and backup age.",
+      "edge": "Require a reason for privileged decisions. Avoid exposing note bodies and secrets.",
+      "phase": 2,
+      "api": [
+        "GET /api/v1/admin/overview",
+        "GET /api/v1/admin/reports",
+        "GET /api/v1/admin/verifications",
+        "POST /api/v1/admin/verifications/:id/decision",
+        "GET /api/v1/admin/jobs",
+        "POST /api/v1/admin/jobs/:id/decision",
+        "GET /api/v1/admin/audit"
+      ]
+    },
+    {
+      "id": "P31",
+      "group": "Operations",
+      "name": "Moderation case",
+      "route": "/admin/reports/[reportId]",
+      "access": "Assigned moderator",
+      "action": "Resolve a report",
+      "example": "/admin/reports/case1",
+      "detail": "Display the reported excerpt, policy, history, reason field and decision log.",
+      "edge": "Recuse on conflict. Require an audit entry and prevent duplicate decisions.",
+      "phase": 2,
+      "api": [
+        "GET /api/v1/admin/reports/:id",
+        "POST /api/v1/admin/reports/:id/decision"
+      ]
+    },
+    {
+      "id": "P32",
+      "group": "Discover",
+      "name": "Help and policies",
+      "route": "/info/[slug]",
+      "access": "Public",
+      "action": "Read a trusted policy",
+      "example": "/info/privacy",
+      "detail": "Use one versioned document template for help, privacy, terms, accessibility and community rules. Serve local content in the prototype.",
+      "edge": "Only allow known slugs. Show a printable copy and last revision.",
+      "phase": 2,
+      "api": []
+    },
+    {
+      "id": "P33",
+      "group": "Community",
+      "name": "Discussion feed",
+      "route": "/community",
+      "access": "Public or scoped",
+      "action": "Ask a contextual question",
+      "example": "/community?topic=arrays",
+      "detail": "Group questions by subject or project. Create a question from its lesson.",
+      "edge": "Do not quote a private draft automatically. Show posting restrictions.",
+      "phase": 3,
+      "api": [
+        "GET /api/v1/threads",
+        "POST /api/v1/topics/:id/threads",
+        "POST /api/v1/tasks/:id/threads"
+      ]
+    },
+    {
+      "id": "P34",
+      "group": "Community",
+      "name": "Discussion thread",
+      "route": "/community/[threadId]",
+      "access": "Permitted viewer",
+      "action": "Reply or mark an answer",
+      "example": "/community/th1",
+      "detail": "Show the source context, replies, accepted answer and report action.",
+      "edge": "Locked threads allow reading only. Respect moderation decisions.",
+      "phase": 3,
+      "api": [
+        "GET /api/v1/threads/:id",
+        "POST /api/v1/threads/:id/replies",
+        "PATCH /api/v1/threads/:id",
+        "POST /api/v1/reports"
+      ]
+    },
+    {
+      "id": "P35",
+      "group": "Research",
+      "name": "Research collection",
+      "route": "/research",
+      "access": "Workspace member",
+      "action": "Save a paper",
+      "example": "/research?collection=ml",
+      "detail": "List sources, citations and reading state. Import the JMLR paper from the library by link.",
+      "edge": "Suggest the existing record on duplicate DOI. Require an accessible source.",
+      "phase": 3,
+      "api": [
+        "GET /api/v1/workspaces/:id/papers",
+        "POST /api/v1/workspaces/:id/papers"
+      ]
+    },
+    {
+      "id": "P36",
+      "group": "Research",
+      "name": "Paper notebook",
+      "route": "/research/[paperId]",
+      "access": "Permitted researcher",
+      "action": "Document a claim and limitation",
+      "example": "/research/paper1",
+      "detail": "Keep source, method, observations, limits and linked experiment notes together. Allow files only when storage and scanning are configured.",
+      "edge": "When a paper is restricted, retain allowed metadata and original links only.",
+      "phase": 3,
+      "api": [
+        "GET /api/v1/papers/:id",
+        "PATCH /api/v1/papers/:id",
+        "POST /api/v1/papers/:id/annotations",
+        "POST /api/v1/files/upload-intents"
+      ]
+    },
+    {
+      "id": "P37",
+      "group": "Institution",
+      "name": "Institution workspace",
+      "route": "/institutions/[orgId]",
+      "access": "Institution lead",
+      "action": "Manage authorized cohorts",
+      "example": "/institutions/org2",
+      "detail": "Invite members, assign instructors and manage learning groups. Keep hiring separate.",
+      "edge": "No access to personal notes through institution membership.",
+      "phase": 3,
+      "api": [
+        "GET /api/v1/organizations/:id/cohorts",
+        "POST /api/v1/organizations/:id/cohorts",
+        "POST /api/v1/organizations/:id/invites"
+      ]
+    },
+    {
+      "id": "P38",
+      "group": "Institution",
+      "name": "Cohort detail",
+      "route": "/institutions/[orgId]/cohorts/[cohortId]",
+      "access": "Assigned instructor or learner",
+      "action": "Track a shared course",
+      "example": "/institutions/org2/cohorts/co1",
+      "detail": "Assign paths and see permitted progress. A learner sees only their own results.",
+      "edge": "Remove access immediately on membership change. Suppress small-group reports where necessary.",
+      "phase": 3,
+      "api": [
+        "GET /api/v1/cohorts/:id",
+        "POST /api/v1/cohorts/:id/assignments",
+        "GET /api/v1/cohorts/:id/progress"
+      ]
+    },
+    {
+      "id": "P39",
+      "group": "Career",
+      "name": "Career preparation",
+      "route": "/career",
+      "access": "Member",
+      "action": "Draft a r\u00e9sum\u00e9 from evidence",
+      "example": "/career?tab=resume",
+      "detail": "Select work, edit r\u00e9sum\u00e9 text and start optional practice around one approved example.",
+      "edge": "Keep drafts private. Require user confirmation for any generated claim.",
+      "phase": 3,
+      "api": [
+        "GET /api/v1/me/evidence",
+        "GET /api/v1/me/resume",
+        "PUT /api/v1/me/resume",
+        "POST /api/v1/practice"
+      ]
+    },
+    {
+      "id": "P40",
+      "group": "Career",
+      "name": "Interview practice",
+      "route": "/practice/[sessionId]",
+      "access": "Session owner",
+      "action": "Answer a question about work",
+      "example": "/practice/pr1",
+      "detail": "Ask how the resource filter would support multiple tags. Record a response and compare it with a rubric.",
+      "edge": "Offer a static question without AI. Keep responses out of hiring decisions.",
+      "phase": 3,
+      "api": [
+        "GET /api/v1/practice/:id",
+        "POST /api/v1/practice/:id/answers"
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "name": "Sign-in dialog",
+      "where": "All guest entry points",
+      "detail": "Continue with Google first, with One Tap where available. Continue with GitHub second, with profile-only access. Continue with work or personal email opens OTP when enabled. No passwords or SMS. Keep the current page and draft.",
+      "api": [
+        "POST /api/auth/sign-in/anonymous",
+        "POST /api/auth/sign-in/social",
+        "POST /api/auth/email-otp/send-verification-otp",
+        "POST /api/auth/sign-in/email-otp",
+        "GET /api/auth/callback/google",
+        "GET /api/auth/callback/github"
+      ]
+    },
+    {
+      "name": "Account and sessions",
+      "where": "Profile menu \u00b7 P27",
+      "detail": "Use Better Auth client operations for passkey enrollment, sign-in, step-up, linked identities and session revocation. Offer sign-out in the profile menu. Transfer progress once on guest conversion.",
+      "api": [
+        "GET /api/auth/get-session",
+        "POST /api/auth/sign-out"
+      ]
+    },
+    {
+      "name": "Report a problem",
+      "where": "Resource, evidence, job or thread",
+      "detail": "Send only the subject and reason. Confirm receipt without exposing other cases.",
+      "api": [
+        "POST /api/v1/reports"
+      ]
+    },
+    {
+      "name": "GitHub delivery",
+      "where": "Server only",
+      "detail": "Verify signed deliveries, deduplicate them and record durable receipt. Browser clients cannot trigger a review decision.",
+      "api": [
+        "POST /api/v1/integrations/github/webhook"
+      ]
+    },
+    {
+      "name": "Scheduled outbox",
+      "where": "Server only",
+      "detail": "Require the scheduler secret. Skip idle database calls. Send no personal information to the scheduler.",
+      "api": [
+        "POST /api/v1/internal/outbox-tick"
+      ]
+    },
+    {
+      "name": "Shared interface states",
+      "where": "Every template",
+      "detail": "Loading, empty, error, offline, forbidden and unavailable states stay in the page shell. Use a recoverable draft and retry action where relevant.",
+      "api": []
+    },
+    {
+      "name": "Appearance",
+      "where": "Toolbar \u00b7 P27",
+      "detail": "Offer light, dark and system modes. Use local preferences for guests and sync signed-in preferences. Keep code surfaces dark in both themes.",
+      "api": [
+        "PATCH /api/v1/me/preferences"
+      ]
+    }
+  ],
+  "operations": {
+    "DELETE /api/v1/claims/:id": [
+      "P09"
+    ],
+    "DELETE /api/v1/evidence/:id/grants/:grant": [
+      "P12",
+      "P22"
+    ],
+    "DELETE /api/v1/me": [
+      "P27"
+    ],
+    "DELETE /api/v1/me/ai/history": [
+      "P27"
+    ],
+    "DELETE /api/v1/me/bookmarks/:id": [
+      "P07"
+    ],
+    "GET /api/auth/callback/github": [
+      "Sign-in dialog"
+    ],
+    "GET /api/auth/callback/google": [
+      "Sign-in dialog"
+    ],
+    "GET /api/auth/get-session": [
+      "Account and sessions"
+    ],
+    "GET /api/v1/admin/audit": [
+      "P30"
+    ],
+    "GET /api/v1/admin/jobs": [
+      "P30"
+    ],
+    "GET /api/v1/admin/overview": [
+      "P30"
+    ],
+    "GET /api/v1/admin/reports": [
+      "P30"
+    ],
+    "GET /api/v1/admin/reports/:id": [
+      "P31"
+    ],
+    "GET /api/v1/admin/verifications": [
+      "P30"
+    ],
+    "GET /api/v1/applications/:id": [
+      "P25"
+    ],
+    "GET /api/v1/cohorts/:id": [
+      "P38"
+    ],
+    "GET /api/v1/cohorts/:id/progress": [
+      "P38"
+    ],
+    "GET /api/v1/evidence/:id": [
+      "P12",
+      "P25"
+    ],
+    "GET /api/v1/home": [
+      "P02"
+    ],
+    "GET /api/v1/jobs": [
+      "P20"
+    ],
+    "GET /api/v1/jobs/:id": [
+      "P21",
+      "P24"
+    ],
+    "GET /api/v1/jobs/:id/applicants": [
+      "P24"
+    ],
+    "GET /api/v1/manage/paths": [
+      "P28"
+    ],
+    "GET /api/v1/manage/topics/:id": [
+      "P29"
+    ],
+    "GET /api/v1/me": [
+      "P02",
+      "P18",
+      "P27"
+    ],
+    "GET /api/v1/me/applications": [
+      "P22"
+    ],
+    "GET /api/v1/me/attempts": [
+      "P14"
+    ],
+    "GET /api/v1/me/bookmarks": [
+      "P14"
+    ],
+    "GET /api/v1/me/evidence": [
+      "P14",
+      "P18",
+      "P21",
+      "P39"
+    ],
+    "GET /api/v1/me/organizations": [
+      "P23"
+    ],
+    "GET /api/v1/me/progress": [
+      "P04",
+      "P14"
+    ],
+    "GET /api/v1/me/resume": [
+      "P39"
+    ],
+    "GET /api/v1/me/reviews": [
+      "P17"
+    ],
+    "GET /api/v1/notifications": [
+      "P26"
+    ],
+    "GET /api/v1/organizations/:id/cohorts": [
+      "P37"
+    ],
+    "GET /api/v1/organizations/:id/jobs": [
+      "P23"
+    ],
+    "GET /api/v1/p/:handle": [
+      "P19"
+    ],
+    "GET /api/v1/pages/:id": [
+      "P06"
+    ],
+    "GET /api/v1/pages/:id/versions": [
+      "P06"
+    ],
+    "GET /api/v1/papers/:id": [
+      "P36"
+    ],
+    "GET /api/v1/paths": [
+      "P01",
+      "P03"
+    ],
+    "GET /api/v1/paths/:slug": [
+      "P04"
+    ],
+    "GET /api/v1/practice/:id": [
+      "P40"
+    ],
+    "GET /api/v1/projects": [
+      "P01",
+      "P15"
+    ],
+    "GET /api/v1/projects/:id": [
+      "P16"
+    ],
+    "GET /api/v1/projects/:id/tasks": [
+      "P08",
+      "P16"
+    ],
+    "GET /api/v1/resources": [
+      "P07"
+    ],
+    "GET /api/v1/resources/:id": [
+      "P07"
+    ],
+    "GET /api/v1/revisions/:id": [
+      "P11"
+    ],
+    "GET /api/v1/search": [
+      "P13"
+    ],
+    "GET /api/v1/submissions/:id": [
+      "P10"
+    ],
+    "GET /api/v1/tasks": [
+      "P08"
+    ],
+    "GET /api/v1/tasks/:id": [
+      "P09"
+    ],
+    "GET /api/v1/threads": [
+      "P33"
+    ],
+    "GET /api/v1/threads/:id": [
+      "P34"
+    ],
+    "GET /api/v1/topics/:id": [
+      "P05"
+    ],
+    "GET /api/v1/workspaces/:id/pages": [
+      "P06"
+    ],
+    "GET /api/v1/workspaces/:id/papers": [
+      "P35"
+    ],
+    "PATCH /api/v1/applications/:id": [
+      "P22",
+      "P25"
+    ],
+    "PATCH /api/v1/evidence/:id/visibility": [
+      "P12",
+      "P18"
+    ],
+    "PATCH /api/v1/invitations/:id": [
+      "P22",
+      "P26"
+    ],
+    "PATCH /api/v1/jobs/:id": [
+      "P24"
+    ],
+    "PATCH /api/v1/manage/paths/:id": [
+      "P28"
+    ],
+    "PATCH /api/v1/manage/resources/:id": [
+      "P28"
+    ],
+    "PATCH /api/v1/manage/topics/:id": [
+      "P29"
+    ],
+    "PATCH /api/v1/me/goals": [
+      "P02",
+      "P27"
+    ],
+    "PATCH /api/v1/me/preferences": [
+      "P27",
+      "Appearance"
+    ],
+    "PATCH /api/v1/me/profile": [
+      "P18"
+    ],
+    "PATCH /api/v1/notifications/:id": [
+      "P26"
+    ],
+    "PATCH /api/v1/pages/:id": [
+      "P06"
+    ],
+    "PATCH /api/v1/papers/:id": [
+      "P36"
+    ],
+    "PATCH /api/v1/tasks/:id": [
+      "P16"
+    ],
+    "PATCH /api/v1/threads/:id": [
+      "P34"
+    ],
+    "POST /api/auth/email-otp/send-verification-otp": [
+      "Sign-in dialog"
+    ],
+    "POST /api/auth/sign-in/anonymous": [
+      "Sign-in dialog"
+    ],
+    "POST /api/auth/sign-in/email-otp": [
+      "Sign-in dialog"
+    ],
+    "POST /api/auth/sign-in/social": [
+      "Sign-in dialog"
+    ],
+    "POST /api/auth/sign-out": [
+      "Account and sessions"
+    ],
+    "POST /api/v1/admin/jobs/:id/decision": [
+      "P30"
+    ],
+    "POST /api/v1/admin/reports/:id/decision": [
+      "P31"
+    ],
+    "POST /api/v1/admin/verifications/:id/decision": [
+      "P30"
+    ],
+    "POST /api/v1/ai/answers": [
+      "P05"
+    ],
+    "POST /api/v1/ai/answers/:id/feedback": [
+      "P05"
+    ],
+    "POST /api/v1/applications/:id/invitations": [
+      "P25"
+    ],
+    "POST /api/v1/claims/:id/submissions": [
+      "P09"
+    ],
+    "POST /api/v1/cohorts/:id/assignments": [
+      "P38"
+    ],
+    "POST /api/v1/evidence/:id/grants": [
+      "P12",
+      "P21"
+    ],
+    "POST /api/v1/exercises/:id/attempts": [
+      "P05"
+    ],
+    "POST /api/v1/files/upload-intents": [
+      "P36"
+    ],
+    "POST /api/v1/integrations/github/webhook": [
+      "GitHub delivery"
+    ],
+    "POST /api/v1/internal/outbox-tick": [
+      "Scheduled outbox"
+    ],
+    "POST /api/v1/jobs/:id/applications": [
+      "P21"
+    ],
+    "POST /api/v1/manage/paths": [
+      "P28"
+    ],
+    "POST /api/v1/manage/resources": [
+      "P28"
+    ],
+    "POST /api/v1/manage/topics": [
+      "P28"
+    ],
+    "POST /api/v1/manage/topics/:id/publish": [
+      "P29"
+    ],
+    "POST /api/v1/me/export": [
+      "P27"
+    ],
+    "POST /api/v1/organizations": [
+      "P23"
+    ],
+    "POST /api/v1/organizations/:id/cohorts": [
+      "P37"
+    ],
+    "POST /api/v1/organizations/:id/invites": [
+      "P37"
+    ],
+    "POST /api/v1/organizations/:id/jobs": [
+      "P23"
+    ],
+    "POST /api/v1/organizations/:id/verification": [
+      "P23"
+    ],
+    "POST /api/v1/pages/:id/restore": [
+      "P06"
+    ],
+    "POST /api/v1/papers/:id/annotations": [
+      "P36"
+    ],
+    "POST /api/v1/paths/:slug/enrollments": [
+      "P04"
+    ],
+    "POST /api/v1/practice": [
+      "P39"
+    ],
+    "POST /api/v1/practice/:id/answers": [
+      "P40"
+    ],
+    "POST /api/v1/projects/:id/repositories": [
+      "P16"
+    ],
+    "POST /api/v1/projects/:id/tasks": [
+      "P16"
+    ],
+    "POST /api/v1/reports": [
+      "P34",
+      "Report a problem"
+    ],
+    "POST /api/v1/revisions/:id/escalations": [
+      "P17"
+    ],
+    "POST /api/v1/revisions/:id/reviews": [
+      "P11"
+    ],
+    "POST /api/v1/submissions/:id/revisions": [
+      "P10"
+    ],
+    "POST /api/v1/tasks/:id/claims": [
+      "P09"
+    ],
+    "POST /api/v1/tasks/:id/threads": [
+      "P33"
+    ],
+    "POST /api/v1/threads/:id/replies": [
+      "P34"
+    ],
+    "POST /api/v1/topics/:id/threads": [
+      "P33"
+    ],
+    "POST /api/v1/workspaces": [
+      "P06"
+    ],
+    "POST /api/v1/workspaces/:id/invites": [
+      "P06"
+    ],
+    "POST /api/v1/workspaces/:id/pages": [
+      "P05",
+      "P06"
+    ],
+    "POST /api/v1/workspaces/:id/papers": [
+      "P35"
+    ],
+    "PUT /api/v1/me/bookmarks/:id": [
+      "P07"
+    ],
+    "PUT /api/v1/me/progress/:topic": [
+      "P05"
+    ],
+    "PUT /api/v1/me/resume": [
+      "P39"
+    ]
+  },
+  "fixtures": {
+    "resources": [
+      {
+        "id": "odin",
+        "title": "Foundations",
+        "type": "course",
+        "tags": [
+          "web",
+          "javascript",
+          "git"
+        ],
+        "url": "https://www.theodinproject.com/paths/foundations/courses/foundations",
+        "exercise": "Pick a single project and list what a user should be able to do."
+      },
+      {
+        "id": "web",
+        "title": "MDN Learn Web Development",
+        "type": "course",
+        "tags": [
+          "web",
+          "html",
+          "css"
+        ],
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+        "exercise": "Sketch how to present a title, source and one exercise on a small screen."
+      },
+      {
+        "id": "functions",
+        "title": "MDN Functions",
+        "type": "docs",
+        "tags": [
+          "javascript",
+          "functions"
+        ],
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+        "exercise": "Write a function that checks if an entry has one tag."
+      },
+      {
+        "id": "filter",
+        "title": "MDN Array.filter",
+        "type": "docs",
+        "tags": [
+          "javascript",
+          "arrays",
+          "functions"
+        ],
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
+        "exercise": "Return the entries tagged arrays and compare the output with a hand-written list."
+      },
+      {
+        "id": "map",
+        "title": "MDN Array.map",
+        "type": "docs",
+        "tags": [
+          "javascript",
+          "arrays",
+          "functions"
+        ],
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map",
+        "exercise": "Make a list containing just the titles of matching records."
+      },
+      {
+        "id": "closures",
+        "title": "MDN Closures",
+        "type": "docs",
+        "tags": [
+          "javascript",
+          "functions",
+          "closures"
+        ],
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
+        "exercise": "Create two predicates that remember different tags and test them independently."
+      },
+      {
+        "id": "node-test",
+        "title": "Node.js Test Runner",
+        "type": "docs",
+        "tags": [
+          "testing",
+          "javascript",
+          "node"
+        ],
+        "url": "https://nodejs.org/api/test.html",
+        "exercise": "Write a test for an unknown tag that returns no results."
+      },
+      {
+        "id": "git",
+        "title": "Pro Git",
+        "type": "docs",
+        "tags": [
+          "git",
+          "version-control"
+        ],
+        "url": "https://git-scm.com/book/en/v2",
+        "exercise": "Use a local branch and check the difference before committing."
+      },
+      {
+        "id": "hello",
+        "title": "GitHub Hello World",
+        "type": "project",
+        "tags": [
+          "git",
+          "github",
+          "collaboration"
+        ],
+        "url": "https://docs.github.com/en/get-started/using-github/hello-world",
+        "exercise": "Practise a change in your own repository and explain what changed."
+      },
+      {
+        "id": "first",
+        "title": "First Contributions",
+        "type": "project",
+        "tags": [
+          "git",
+          "github",
+          "collaboration"
+        ],
+        "url": "https://github.com/firstcontributions/first-contributions",
+        "exercise": "Read the workflow, then rehearse the steps on a personal practice repository."
+      },
+      {
+        "id": "react",
+        "title": "React Quick Start",
+        "type": "docs",
+        "tags": [
+          "javascript",
+          "web",
+          "react"
+        ],
+        "url": "https://react.dev/learn",
+        "exercise": "Sketch a component that accepts one resource as a prop."
+      },
+      {
+        "id": "ts",
+        "title": "TypeScript Handbook",
+        "type": "docs",
+        "tags": [
+          "typescript",
+          "web"
+        ],
+        "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+        "exercise": "Define a type for one catalogue entry and explain which fields are required."
+      },
+      {
+        "id": "express",
+        "title": "Express Hello World",
+        "type": "docs",
+        "tags": [
+          "javascript",
+          "node",
+          "backend"
+        ],
+        "url": "https://expressjs.com/en/starter/hello-world.html",
+        "exercise": "Plan the response of a read-only catalogue endpoint."
+      },
+      {
+        "id": "pg",
+        "title": "PostgreSQL Tutorial",
+        "type": "docs",
+        "tags": [
+          "sql",
+          "database",
+          "backend"
+        ],
+        "url": "https://www.postgresql.org/docs/current/tutorial.html",
+        "exercise": "Design a table for resources and a second table for tags."
+      },
+      {
+        "id": "wai",
+        "title": "W3C Accessibility Tutorials",
+        "type": "docs",
+        "tags": [
+          "web",
+          "design",
+          "accessibility"
+        ],
+        "url": "https://www.w3.org/WAI/tutorials/",
+        "exercise": "Create a keyboard checklist for a searchable library."
+      },
+      {
+        "id": "sklearn",
+        "title": "Scikit-learn Machine Learning in Python",
+        "type": "paper",
+        "tags": [
+          "python",
+          "ml",
+          "research"
+        ],
+        "url": "https://jmlr.org/papers/v12/pedregosa11a.html",
+        "exercise": "Find the software problem described by the authors and one method they support."
+      },
+      {
+        "id": "attention",
+        "title": "Attention Is All You Need",
+        "type": "paper",
+        "tags": [
+          "ml",
+          "research",
+          "ai"
+        ],
+        "url": "https://arxiv.org/abs/1706.03762",
+        "exercise": "Identify a task, an evaluation measure and one limitation of your interpretation."
+      },
+      {
+        "id": "mit",
+        "title": "MIT OpenCourseWare",
+        "type": "course",
+        "tags": [
+          "math",
+          "engineering",
+          "science"
+        ],
+        "url": "https://ocw.mit.edu/",
+        "exercise": "Choose a course and find one prerequisite before adding it to your study plan."
+      }
+    ],
+    "tasks": [
+      {
+        "id": "F01",
+        "level": 1,
+        "title": "windows.md with a beginner\u2019s PowerShell walkthrough",
+        "acceptance": "A first-time user can open the project folder, run a command and recognize a successful result.",
+        "projectId": "finder",
+        "status": "proposal"
+      },
+      {
+        "id": "F02",
+        "level": 1,
+        "title": "no-install.md with a browser-only contribution path",
+        "acceptance": "A learner can propose a documentation change without a terminal and knows how to request a test run.",
+        "projectId": "finder",
+        "status": "proposal"
+      },
+      {
+        "id": "F03",
+        "level": 1,
+        "title": "marathi-arrays.md with a Marathi explanation of array filtering",
+        "acceptance": "A Marathi-speaking reviewer confirms the expected output and clear explanation. Preserve code identifiers.",
+        "projectId": "finder",
+        "status": "open",
+        "reviewerId": "r1"
+      },
+      {
+        "id": "F04",
+        "level": 1,
+        "title": "hindi-closures.md with a Hindi closure example",
+        "acceptance": "A Hindi-speaking reviewer predicts the output and identifies what each function remembers.",
+        "projectId": "finder",
+        "status": "proposal"
+      },
+      {
+        "id": "F05",
+        "level": 1,
+        "title": "map-vs-filter.md with two transformations on the same dataset",
+        "acceptance": "Show the two different outputs and a reason to use each.",
+        "projectId": "finder",
+        "status": "proposal"
+      },
+      {
+        "id": "F06",
+        "level": 1,
+        "title": "first-review.md with a newcomer\u2019s response to constructive feedback",
+        "acceptance": "Include a sample request for change, a revision and a respectful disagreement.",
+        "projectId": "finder",
+        "status": "proposal"
+      },
+      {
+        "id": "F07",
+        "level": 1,
+        "title": "read-a-paper.md with a three-question reading guide for the JMLR paper",
+        "acceptance": "Link the original paper and distinguish authors\u2019 claims from your interpretation.",
+        "projectId": "finder",
+        "status": "proposal"
+      },
+      {
+        "id": "F08",
+        "level": 1,
+        "title": "accessible-search.md with a keyboard test plan for a future search page",
+        "acceptance": "Include focus order, labels, zero-result announcements and a manual pass condition.",
+        "projectId": "finder",
+        "status": "proposal"
+      },
+      {
+        "id": "F09",
+        "level": 1,
+        "title": "resource-quality.md with a checklist for contributors",
+        "acceptance": "Apply the checklist to one current resource and show its source, access terms and learning outcome.",
+        "projectId": "finder",
+        "status": "proposal"
+      },
+      {
+        "id": "F10",
+        "level": 1,
+        "title": "search-examples.md comparing phrase search and exact tags",
+        "acceptance": "Demonstrate array versus --tag array versus --tag arrays using observed output.",
+        "projectId": "finder",
+        "status": "proposal"
+      },
+      {
+        "id": "F11",
+        "level": 2,
+        "title": "test/combination.test.js for a query matching one entry and a tag matching another",
+        "acceptance": "Combined search returns an empty list. Both individual filters return at least one result.",
+        "projectId": "finder",
+        "status": "open",
+        "reviewerId": "r1"
+      },
+      {
+        "id": "F12",
+        "level": 2,
+        "title": "test/invalid-entry.test.js for unknown types and absent tags",
+        "acceptance": "Each case points to the offending record and the right error.",
+        "projectId": "finder",
+        "status": "proposal"
+      },
+      {
+        "id": "F13",
+        "level": 2,
+        "title": "test/whitespace.test.js for empty and whitespace-only search inputs",
+        "acceptance": "Blank query and tag return the original ordering. Tabs and outer spaces are covered.",
+        "projectId": "finder",
+        "status": "proposal"
+      },
+      {
+        "id": "F14",
+        "level": 2,
+        "title": "test/cli-flags.test.js for malformed command options",
+        "acceptance": "Repeated tags and a missing value exit with an error. A valid tag succeeds.",
+        "projectId": "finder",
+        "status": "proposal"
+      },
+      {
+        "id": "F15",
+        "level": 2,
+        "title": "Reject duplicate tags within an entry in src/finder.js",
+        "acceptance": "A repeated tag fails with a useful error. Different valid tags still pass. Test both.",
+        "projectId": "finder",
+        "status": "proposal"
+      },
+      {
+        "id": "F16",
+        "level": 2,
+        "title": "Reject a source URL with accidental leading or trailing spaces",
+        "acceptance": "Show the current acceptance, add a validation error and cover a clean URL.",
+        "projectId": "finder",
+        "status": "proposal"
+      },
+      {
+        "id": "F17",
+        "level": 3,
+        "title": "Exact --type filter",
+        "acceptance": "--type docs --tag arrays includes only documentation with that exact tag. A course titled \u201cDocs\u201d must be excluded. Test blank, unknown and zero-result cases.",
+        "projectId": "finder",
+        "status": "in_review",
+        "reviewerId": "r1"
+      },
+      {
+        "id": "F18",
+        "level": 3,
+        "title": "--list-tags discovery command",
+        "acceptance": "Print a sorted unique tag list and counts. Include a fixture where a tag appears on multiple entries. Document behavior when combined with a query.",
+        "projectId": "finder",
+        "status": "proposal"
+      },
+      {
+        "id": "F19",
+        "level": 3,
+        "title": "Optional --json output",
+        "acceptance": "Standard output parses as a JSON array, including when no results match. Send errors to standard error. Do not alter default human-readable output.",
+        "projectId": "finder",
+        "status": "proposal"
+      },
+      {
+        "id": "F20",
+        "level": 3,
+        "title": "Optional --limit for a small terminal",
+        "acceptance": "Respect a positive integer after matching. Reject zero, negative, fractional and missing values. Preserve order and state whether more results exist.",
+        "projectId": "finder",
+        "status": "proposal"
+      },
+      {
+        "id": "F21",
+        "level": 4,
+        "title": "Design a versioned resource schema for optional language and access-review dates",
+        "acceptance": "Provide a small migration, round-trip sample, backward-compatible reader and tested rollback. Require design approval first.",
+        "projectId": "finder",
+        "status": "proposal"
+      },
+      {
+        "id": "F22",
+        "level": 4,
+        "title": "Design a local review report for catalogue health",
+        "acceptance": "Flag missing metadata and overdue reviews using a controllable test date. Keep it offline, deterministic and readable. Coordinate with F21.",
+        "projectId": "finder",
+        "status": "proposal"
+      },
+      {
+        "id": "F23",
+        "level": 5,
+        "title": "Mentor a contributor through a reviewed change",
+        "acceptance": "With their consent, document one specific improvement and what helped. An independent maintainer confirms the review.",
+        "projectId": "finder",
+        "status": "proposal"
+      },
+      {
+        "id": "F24",
+        "level": 5,
+        "title": "Coordinate a rehearsal release",
+        "acceptance": "Document the changes, checks, owner and rollback. Demonstrate recovery on a disposable local copy. Publishing authority remains with the project owner.",
+        "projectId": "finder",
+        "status": "proposal"
+      }
+    ],
+    "path": {
+      "slug": "javascript",
+      "title": "JavaScript for web developers",
+      "version": 1,
+      "level": "Beginner",
+      "modules": [
+        {
+          "id": 1,
+          "title": "Fundamentals",
+          "status": "planned"
+        },
+        {
+          "id": 2,
+          "title": "Functions",
+          "status": "planned"
+        },
+        {
+          "id": 3,
+          "title": "Arrays and objects",
+          "status": "ready"
+        },
+        {
+          "id": 4,
+          "title": "Scope and closures",
+          "status": "ready"
+        },
+        {
+          "id": 5,
+          "title": "Asynchronous JavaScript",
+          "status": "planned"
+        }
+      ]
+    },
+    "topics": [
+      {
+        "id": "arrays",
+        "pathSlug": "javascript",
+        "moduleId": 3,
+        "version": 1,
+        "minutes": 20,
+        "lang": "en",
+        "title": "Pick the right resources",
+        "bodyMarkdown": "# 01 \u00b7 Pick the right resources\n\n**Goal** \u2014 Write a filter that shows only useful entries. Allow 15\u201325 minutes. If functions are unfamiliar, skim [MDN Functions](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions) first.\n\nImagine you have 20 minutes to revise arrays. You want documentation with the tag `arrays`.\n\n```js\nconst items = [\n  { title: \"Filter\", type: \"docs\", tags: [\"arrays\"] },\n  { title: \"Video\", type: \"course\", tags: [\"arrays\"] },\n  { title: \"Scope\", type: \"docs\", tags: [\"functions\"] }\n];\nconst result = items.filter(item =>\n  item.type === \"docs\" && item.tags.includes(\"arrays\")\n);\nconsole.log(result.map(item => item.title));\n```\n\n**Before running it** \u2014 Write down your predicted result. For each item, evaluate the two conditions separately. Why does Video fail? What does the callback return?\n\n**Try it** \u2014 Save the snippet as `personal/arrays.js` in a local personal folder and run `node personal/arrays.js`. Change the tag to `sql`. Replace `&&` with `||` and compare the two outputs after restoring `arrays`.\n\n**Check yourself**\n\n- The first result is `[\"Filter\"]`. Video fails the type check and Scope fails the tag check.\n- Using `sql` with the original conditions gives an empty array.\n- With `arrays` and `||`, all three titles qualify. Each satisfies at least one condition.\n- `filter` chooses entries. `map` turns each chosen object into its title. Neither step here changes the original list.\n\n**Take it into the project** \u2014 Run `node src/cli.js docs --tag arrays`, then read `search` in `src/finder.js`. Explain why a text match for docs could differ from requiring the exact type docs. Task F17 is a chance to implement that distinction once the maintainer opens it.\n\n**Private note** \u2014 Write one sentence about a mistake you made, an example and a test that would catch it. Keep the note out of the public contribution.\n\n[Read the filter reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) \u00b7 [Next exercise](/learn/javascript/closures)\n",
+        "resourceIds": [
+          "filter",
+          "map",
+          "functions"
+        ]
+      },
+      {
+        "id": "closures",
+        "pathSlug": "javascript",
+        "moduleId": 4,
+        "version": 1,
+        "minutes": 20,
+        "lang": "en",
+        "title": "Make search remember a tag",
+        "bodyMarkdown": "# 02 \u00b7 Make search remember a tag\n\n**Goal** \u2014 Explain why each saved filter remembers a different tag. Allow 15\u201325 minutes.\n\n```js\nfunction makeTagFilter(tag) {\n  const wanted = tag.trim().toLowerCase();\n  return entry => wanted === \"\" || entry.tags.includes(wanted);\n}\nconst hasJS = makeTagFilter(\" JavaScript \");\nconst hasWeb = makeTagFilter(\"web\");\nconst example = { tags: [\"javascript\", \"arrays\"] };\nconsole.log(hasJS(example), hasWeb(example), hasJS(example));\n```\n\n**Predict first.** Which values will be printed? Did the second call replace the first function\u2019s remembered tag?\n\n**Check.** The output is `true false true`. Each call creates a new local `wanted` binding. The inner function keeps access to that binding after the outer function returns. This combination of a function and its surrounding lexical environment is a closure.\n\n**Practice.** Create `makeTypeFilter(type)` for exact matches. Decide what blank input should mean. Show that a paper filter and a course filter stay independent. Write one test for each and explain your choice for blank input.\n\n**Project link.** Read `src/finder.js` and the test called \u201ctwo closures keep independent state.\u201d Try `node src/cli.js --tag closures`. Explain why normalizing the requested tag once is useful.\n\n**Shareable evidence.** A reviewer should see the inputs, result, one edge case and a short description of what you implemented. Keep unfinished practice private unless you want feedback.\n\n[Read the closure reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures) \u00b7 [Choose a task](/tasks/F17)\n",
+        "resourceIds": [
+          "closures",
+          "functions"
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "id": "x1",
+        "topicId": "arrays",
+        "version": 1,
+        "prompt": "Which titles remain when both the docs and arrays conditions must pass?",
+        "choices": [
+          "Filter and Video",
+          "Filter",
+          "Scope"
+        ],
+        "correctIndex": 1,
+        "feedback": "Video is a course. Scope lacks the arrays tag. Only Filter passes both checks."
+      },
+      {
+        "id": "x2",
+        "topicId": "closures",
+        "version": 1,
+        "prompt": "What does calling hasJS, hasWeb, then hasJS on the same example print?",
+        "choices": [
+          "true false true",
+          "true false false",
+          "false true false"
+        ],
+        "correctIndex": 0,
+        "feedback": "Each returned function remembers its own normalized tag."
+      }
+    ],
+    "people": [
+      {
+        "id": "u1",
+        "name": "Neha Patil",
+        "handle": "neha-demo",
+        "role": "learner"
+      },
+      {
+        "id": "r1",
+        "name": "Kabir Shah",
+        "role": "reviewer"
+      },
+      {
+        "id": "h1",
+        "name": "Tara Roy",
+        "role": "recruiter",
+        "organizationId": "o1"
+      }
+    ],
+    "progress": [
+      {
+        "userId": "u1",
+        "topicId": "arrays",
+        "status": "complete",
+        "position": "end"
+      },
+      {
+        "userId": "u1",
+        "topicId": "closures",
+        "status": "reading",
+        "position": "prediction"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "a1",
+        "userId": "u1",
+        "exerciseId": "x1",
+        "version": 1,
+        "selectedIndex": 1,
+        "result": "correct"
+      }
+    ],
+    "notes": [
+      {
+        "id": "n1",
+        "workspaceId": "w1",
+        "ownerId": "u1",
+        "topicId": "arrays",
+        "title": "Filter before mapping",
+        "revision": 2,
+        "visibility": "private",
+        "doc": {
+          "type": "doc",
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Use filter to choose records, then map to return titles. Test an unknown tag with an empty result."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "workspaces": [
+      {
+        "id": "w1",
+        "ownerId": "u1",
+        "name": "My learning notes"
+      }
+    ],
+    "projects": [
+      {
+        "id": "finder",
+        "name": "Open Resource Finder",
+        "objective": "Find a free resource by topic and exact type.",
+        "skills": [
+          "JavaScript",
+          "Git",
+          "Testing"
+        ]
+      }
+    ],
+    "claims": [
+      {
+        "id": "c17",
+        "taskId": "F17",
+        "userId": "u1",
+        "status": "submitted"
+      }
+    ],
+    "submissions": [
+      {
+        "id": "s17",
+        "claimId": "c17",
+        "authorId": "u1",
+        "title": "Filter catalogue entries by exact type",
+        "currentRevisionId": "v2",
+        "status": "awaiting_review",
+        "source": "practice",
+        "upstream": "No live pull request"
+      }
+    ],
+    "revisions": [
+      {
+        "id": "v1",
+        "submissionId": "s17",
+        "summary": "Added a type check and a combined tag test."
+      },
+      {
+        "id": "v2",
+        "submissionId": "s17",
+        "summary": "Added empty-result and unknown-type tests after feedback.",
+        "testSummary": "3 passing examples",
+        "aiDisclosure": "No AI assistance declared in this example."
+      }
+    ],
+    "reviews": [
+      {
+        "id": "d1",
+        "revisionId": "v1",
+        "reviewerId": "r1",
+        "decision": "revise",
+        "note": "Add a test for a tag and type with no overlap."
+      }
+    ],
+    "afterApproval": {
+      "applyOnlyAfter": "Independent reviewer accepts v2 in the demo. Reset to return to pending review.",
+      "review": {
+        "id": "d2",
+        "revisionId": "v2",
+        "reviewerId": "r1",
+        "decision": "approve",
+        "note": "The combined filter and zero-result checks match the brief."
+      },
+      "evidence": {
+        "id": "e17",
+        "ownerId": "u1",
+        "revisionId": "v2",
+        "visibility": "private",
+        "status": "reviewed practice",
+        "skills": [
+          "JavaScript",
+          "Testing"
+        ],
+        "grants": []
+      },
+      "submissionStatus": "approved",
+      "taskStatus": "done"
+    },
+    "organizations": [
+      {
+        "id": "o1",
+        "name": "Sample Studio",
+        "verified": true,
+        "simulated": true
+      }
+    ],
+    "jobs": [
+      {
+        "id": "j1",
+        "organizationId": "o1",
+        "title": "Junior web developer",
+        "workMode": "Remote \u00b7 India",
+        "pay": "\u20b94\u20136 lakh per year",
+        "skills": [
+          "JavaScript",
+          "Testing"
+        ],
+        "status": "demo only"
+      }
+    ],
+    "notifications": [
+      {
+        "id": "m1",
+        "userId": "u1",
+        "message": "Your second revision is waiting for review.",
+        "href": "/submissions/s17"
+      }
+    ],
+    "scenarios": {
+      "guest": "Anonymous draft before sign-in. Preserve on cancellation. Transfer once after success.",
+      "learner": "One of two published lessons complete. Resume closures. Task F17 has a second revision.",
+      "reviewer": "Switch demo identity to r1. Approval unlocks the private practice record.",
+      "recruiter": "No evidence is accessible until u1 grants o1 access. Revoking the grant hides it again."
+    }
+  },
+  "tokens": {
+    "canvas": {
+      "light": "#FAFAFC",
+      "dark": "#10121A"
+    },
+    "surface": {
+      "light": "#FFFFFF",
+      "dark": "#171923"
+    },
+    "surface-subtle": {
+      "light": "#F1F3F8",
+      "dark": "#1E212E"
+    },
+    "ink": {
+      "light": "#171923",
+      "dark": "#F1F3F8"
+    },
+    "muted": {
+      "light": "#697386",
+      "dark": "#949AA8"
+    },
+    "primary": {
+      "light": "#5665F5",
+      "dark": "#7985FF"
+    },
+    "primary-filled": {
+      "light": "#4A58E8",
+      "dark": "#5464F5"
+    },
+    "primary-strong": {
+      "light": "#3F4BD8",
+      "dark": "#A8B2FF"
+    },
+    "accent-purple": {
+      "light": "#9166EE",
+      "dark": "#B99AFF"
+    },
+    "accent-cyan": {
+      "light": "#22B8CF",
+      "dark": "#22B8CF"
+    },
+    "pill": {
+      "light": "#EEF0FF",
+      "dark": "#1E2EC5"
+    },
+    "border": {
+      "light": "#E7E9F0",
+      "dark": "#2E303B"
+    },
+    "code-surface": {
+      "light": "#171923",
+      "dark": "#0B0D13"
+    },
+    "success": {
+      "light": "#20A779",
+      "dark": "#20A779"
+    },
+    "success-soft": {
+      "light": "#ECFDF5",
+      "dark": "#052E22"
+    },
+    "success-strong": {
+      "light": "#005138",
+      "dark": "#6EE7B7"
+    },
+    "warning": {
+      "light": "#F59E0B",
+      "dark": "#F59E0B"
+    },
+    "warning-soft": {
+      "light": "#FFFBEB",
+      "dark": "#33240A"
+    },
+    "warning-strong": {
+      "light": "#653E00",
+      "dark": "#FCD34D"
+    },
+    "error": {
+      "light": "#EF4444",
+      "dark": "#EF4444"
+    },
+    "error-soft": {
+      "light": "#FEF2F2",
+      "dark": "#3B0D0D"
+    },
+    "error-strong": {
+      "light": "#930013",
+      "dark": "#FCA5A5"
+    },
+    "error-filled": {
+      "light": "#DC2626",
+      "dark": "#DC2626"
+    },
+    "syntax-keyword": {
+      "light": "#B99AFF",
+      "dark": "#CDB4FF"
+    },
+    "syntax-string": {
+      "light": "#7EE2B8",
+      "dark": "#8FF0C8"
+    },
+    "syntax-number": {
+      "light": "#22B8CF",
+      "dark": "#67E8F9"
+    },
+    "syntax-comment": {
+      "light": "#8B93A7",
+      "dark": "#7D8598"
+    },
+    "syntax-title": {
+      "light": "#A8B2FF",
+      "dark": "#BCC6FF"
+    },
+    "syntax-attr": {
+      "light": "#FCD34D",
+      "dark": "#FDE68A"
+    },
+    "syntax-tag": {
+      "light": "#FCA5A5",
+      "dark": "#FECACA"
+    }
+  }
+}

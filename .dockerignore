@@ -1,0 +1,25 @@
+# B18 phase 20 — keep build contexts small and secret-free.
+node_modules
+**/node_modules
+.next
+**/.next
+dist
+**/dist
+.turbo
+**/.turbo
+.git
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+.data
+**/.data
+coverage
+playwright-report
+test-results
+*.log
+docs
+tests
+FILE_TREE.txt

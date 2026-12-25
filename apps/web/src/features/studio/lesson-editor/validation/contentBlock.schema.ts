@@ -1,0 +1,2 @@
+import { z } from "zod";
+export const contentBlockSchema=z.object({id:z.string().min(1),type:z.enum(["paragraph","heading","code","callout","table","image","video","diagram","terminal","file-tree","quiz","exercise","resource","summary"]),title:z.string().optional(),text:z.string().optional(),code:z.string().optional(),language:z.string().optional(),url:z.string().optional(),caption:z.string().optional(),source:z.string().optional()}).passthrough();

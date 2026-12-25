@@ -1,0 +1,32 @@
+"use client";
+import { X } from "lucide-react";
+import type { Project } from "../types/projects.types";
+
+interface Props {
+  open: boolean;
+  project: Project | null;
+  onClose: () => void;
+  onConfirm: (project: Project) => void;
+}
+
+export function ArchiveProjectDialog({ open, project, onClose, onConfirm }: Props) {
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center" role="dialog" aria-modal="true">
+      <div className="w-full max-w-md rounded-2xl bg-surface p-5">
+        <div className="flex items-center justify-between">
+          <h2 className="font-display text-lg font-bold">Archive Project?</h2>
+          <button onClick={onClose} aria-label="Close dialog"><X size={20} /></button>
+        </div>
+        <p className="mt-2 text-sm text-muted">
+          {project?.title ?? "This project"} will move out of Continue Building. Progress is kept.
+        </p>
+        <button
+          onClick={() => { if (project) onConfirm(project); }}
+          className="mt-5 w-full rounded-[10px] bg-primary-filled py-3 font-semibold text-white">
+          Archive Project
+        </button>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,1 @@
+import {useNotebookStore} from "../store/notebook-ui.store";export function useResearchNotes(){const notes=useNotebookStore(s=>s.notes);const set=useNotebookStore(s=>s.set);return{notes,save:(n:typeof notes[number])=>set({notes:notes.some(v=>v.id===n.id)?notes.map(v=>v.id===n.id?n:v):[n,...notes]})}}

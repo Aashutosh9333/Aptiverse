@@ -1,0 +1,3 @@
+# Database Design
+
+22 new models (195→217): DiscussionCategory, CommunityTag, DiscussionThread/Tag/Revision/Post/PostRevision, ThreadVote, PostVote, AcceptedAnswerHistory, DiscussionBookmark, DiscussionSubscription, TopicFollow, DeveloperFollow, DiscussionPoll/Option/Vote, CommunityReputationEvent, DiscussionMention, DiscussionViewDaily, DiscussionAttachment, DiscussionModerationEvent. Migration 20261227000000_b12_community additive, CHECK constraints, FTS generated tsvector+GIN+trigram, append-only triggers on reputation/history. Uniques: slug, user-thread/post vote, bookmark, subscription, follows, poll vote, reputation sourceKey.

@@ -1,0 +1,1 @@
+import {paper,pages} from "../data/notebook.mock";import {usePdfStore} from "../store/pdf-viewer.store";export function usePDFDocument(){const page=usePdfStore(s=>s.page);return{paper,doc:pages.find(p=>p.page===page)??pages[3],pages}}
